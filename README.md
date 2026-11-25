@@ -1,6 +1,6 @@
 # F1 Race Intelligence & Strategy Analysis System
 
-**BLM308 Veri Madenciliği — Dönem Projesi, Bahar 2026**
+**BLM308 Veri Madenciliği — Dönem Projesi, Bahar 2026** · **TÜBİTAK 2209-A Araştırma Projesi, 2026**
 **Ramazan Doğukan Bahşi**
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue?logo=python)](https://python.org)
@@ -11,13 +11,118 @@
 
 ---
 
-## Özet
+<a id="tubitak-2209a"></a>
+
+## 🔬 TÜBİTAK 2209-A Araştırma Modülü (`research/`)
+
+> **Proje:** *Motor Sporlarında Takım Arkadaşı Karşılaştırmasıyla Pilot Performansının Açıklanabilir Makine Öğrenmesi ile Modellenmesi*
+> **Yürütücü:** Ramazan Doğukan Bahşi · **Araştırmacı:** Yağız Sarıca · **Danışman:** Dr. Öğr. Üyesi Fatma Zehra Uzekmek
+> TÜBİTAK 2209-A Üniversite Öğrencileri Araştırma Projeleri Destekleme Programı
+
+Bu modül, araştırma önerisindeki yöntemin uçtan uca uygulamasıdır ve depodaki ders projesinden (aşağıdaki bölümler) bağımsız çalışır.
+
+**Araştırma sorusu:** Aynı aracı kullanan iki takım arkadaşından hangisinin önde bitireceği, yalnızca yarış öncesi bilgiyle (start ve sıralama turu) mi, yoksa yarış içi performans bileşenleriyle mi daha iyi açıklanır?
+
+### Tasarım
+
+| Bileşen | Uygulama |
+|---|---|
+| Gözlem birimi | Bir yarıştaki takım arkadaşı çifti; özellikler fark olarak (Δx = x<sub>A</sub> − x<sub>B</sub>), A/B yönü sabit tohumla (42) rastgele |
+| Hedef | y = 1[A, B'nin önünde bitirdi] — resmî sonuçlardan; klasmana girmeyen pilotun çifti dışlanır |
+| Tur temizleme | İlk tur, pit giriş/çıkış, SC/VSC/kırmızı bayrak, silinen ve hatalı turlar dışlanır; ardından pilot-stint bazında MAD (eşik 3,5; duyarlılık 2,5 / 3,0) |
+| Özellikler | F1 start farkı · F2 sıralama temposu · F3 sağlam tutarlılık · F4 sektör tutarlılığı · F5 degradasyon hızı · F6 pit kaybı (+ eksiklik göstergesi) · F7 pit sayısı · F8 start performansı · F9 trafik oranı · F10 sert lastik oranı · F11 yakıt-düzeltilmiş temiz tempo |
+| Modeller | B0 (0,5) · B1 [F1] · M1 [F1–F2] · M2 [F1–F10] · M2⁻ (M2 − F8) · M3 (M2 + F11, üst referans) — her biri lojistik regresyon, karar ağacı, kNN ve Random Forest ile |
+| Doğrulama | İç içe, yarış bazlı çapraz doğrulama (dış: bir yarış dışarıda; iç: GroupKFold, Brier ile ızgara araması); eğitimde (−Δx, 1−y) ile simetrik veri artırma; testte simetrikleştirilmiş olasılık |
+| φ (yakıt + pist evrimi) | Pilot-yarış sabit etkili model, her dış katta yalnız eğitim yarışlarından; QR (κ > 10³ ise Ridge) |
+| İstatistik | Yarış bazlı Brier farkında Wilcoxon + Holm, rank-biserial etki büyüklüğü, yarış ve pilot çifti kümeli bootstrap GA, kesin McNemar (ikincil) |
+| H2 | OLS: TyreLife × bileşen etkileşimi + pist sıcaklığı, pilot-yarış kümeli SE, etkileşimler için Wald testi |
+| Açıklanabilirlik | Her dış katta M2 için SHAP (Linear/Tree Explainer), birleştirilmiş ortalama \|SHAP\|, yarışlar arası Kendall W + permütasyon testi |
+| Matematiksel doğrulamalar | Cholesky vs QR, κ(XᵀX) = κ(X)², SVD ile Ridge, sıfırdan gradyan inişi (lojistik), PCA (özdeğer vs SVD), LDA (S<sub>W</sub>w = μ₁ − μ₀) |
+| Ek analizler | PCA(3)/LDA(1) + LR deneyi, sürücü profillerinde K-Means (silhouette), pilot bazlı çapraz doğrulama |
+
+### Sonuçlar (2025 sezonu, 24 yarış)
+
+221 takım arkadaşı çifti, 190'ı analizde (31 çift klasmana girmeyen pilot nedeniyle dışlandı). Tam çalıştırma: 2.000 bootstrap, 500 ağaç.
+
+**Brier skoru (düşük daha iyi; şans = 0,250)**
+
+| Model | Lojistik reg. | Karar ağacı | kNN | Random Forest |
+|---|---|---|---|---|
+| B1 — yalnız start | 0,169 | 0,170 | 0,176 | 0,171 |
+| M1 — yarış öncesi | 0,172 | 0,188 | 0,176 | 0,175 |
+| **M2 — ana model** | 0,176 | 0,180 | 0,174 | **0,165** |
+| M2⁻ — F8 hariç | 0,180 | 0,179 | 0,181 | 0,169 |
+| M3 — + temiz tempo | **0,142** | 0,157 | 0,151 | 0,143 |
+
+**H1 — Yarış içi bileşenler M1'in ötesinde açıklayıcı mı? → Önceden belirlenen ana testte desteklenmedi.**
+
+| Sınıflandırıcı | Δ Brier (M2 − M1) | Wilcoxon p (Holm) | %95 GA (yarış kümeli) | McNemar p |
+|---|---|---|---|---|
+| Lojistik reg. (ana) | +0,0039 | 0,643 (1,000) | [−0,018; +0,031] | 0,839 |
+| Karar ağacı | −0,0073 | 0,394 (0,583) | [−0,018; +0,003] | 0,134 |
+| kNN | −0,0024 | 0,768 (1,000) | [−0,026; +0,020] | 0,049 |
+| Random Forest | −0,0097 | 0,241 (0,962) | [−0,023; +0,003] | 0,008 |
+
+Doğrusal olmayan modellerde M2'nin Brier skoru daha düşüktür ve ikincil McNemar testi RF ve kNN'de M2 lehine anlamlıdır; ancak yarış düzeyindeki fark 24 yarışlık örneklemde anlamlılık eşiğine ulaşmamıştır. Yakıt-düzeltilmiş temiz tempo (M3) ise tüm modellerde anlamlı iyileşme sağlamıştır (LR: Δ = −0,034, Holm p = 0,010). Yarış içi bilgi açıklayıcıdır; ancak bu bilgi önerilen bileşenlerden çok ham tempoda yoğunlaşmaktadır.
+
+**H2 — Degradasyon hızı lastik bileşenine göre farklılaşıyor mu? → Desteklendi.**
+Wald χ²(2) = 44,48, p = 2,2 × 10⁻¹⁰ (20.847 tur, 459 pilot-yarış kümesi). φ ile düzeltilmiş eğimler: SOFT 0,062 · MEDIUM 0,043 · HARD 0,033 s/tur. φ = 0,0493 s/tur (%95 GA 0,044–0,056).
+
+**H3 (keşifsel) — SHAP önem sıralaması yarışlar arasında tutarlı mı? → Evet.**
+Kendall W: lojistik regresyon 0,64, Random Forest 0,92 (permütasyon p = 0,001). En önemli özellikler: start farkı, sıralama temposu, trafik oranı.
+
+**Matematiksel doğrulamalar:** κ(XᵀX) = κ(X)² tüm yarışlarda sağlandı (κ(X) 75–134, κ(XᵀX) 5.600–17.800); Ridge-SVD ile scikit-learn farkı 3 × 10⁻¹⁶, sıfırdan gradyan inişi ile scikit-learn farkı 7 × 10⁻⁹, PCA iki yol farkı 3 × 10⁻¹⁵, LDA ekseni |cos| = 1,000.
+
+### Çalıştırma
+
+```bash
+pip install -r requirements.txt
+python -m research.fetch                  # 2025 verisi (F1 TV Access hesabı gerekir, bkz. not)
+python -m research.run                    # tam analiz (~40 dk) | --fast ile hızlı deneme (~10 dk)
+python -m streamlit run research/app.py   # Pit Wall panosu
+```
+
+Sonuçlar `research/output/` altına yazılır: `results.json`, `predictions.csv`, `pairs.csv`, `drivers.csv`, `shap.csv`.
+
+> **Veri erişimi notu:** Formula 1, Ekim 2026'dan itibaren resmî zamanlama arşivini yalnızca F1 TV Access (veya üstü) abonelerine açmaktadır. `research.fetch` ilk çalıştırmada F1 hesabı e-posta/şifresini sorar; bilgiler yalnızca F1'e gönderilir. Ham veri lisans koşulları nedeniyle depoda paylaşılmaz (`data/research/` .gitignore'dadır); türetilmiş çift tablosu `research/output/pairs.csv` olarak paylaşılır.
+
+### Pit Wall panosu
+
+Siyah-kırmızı Streamlit arayüzü: Genel Bakış · Hipotezler · Modeller · Degradasyon & Matematik · Açıklanabilirlik · Çift Gezgini · Veri. Sınıflandırıcı kenar çubuğundan seçilir.
+
+### Modül yapısı
+
+| Dosya | İçerik |
+|---|---|
+| `config.py` | Tüm sabitler: eşikler, özellik kümeleri, hiperparametre ızgaraları, tohum |
+| `fetch.py` | FastF1 ile 2025 yarış turları, resmî sonuçlar ve sıralama turu |
+| `data.py` | Tur temizleme, F1–F11, çift oluşturma |
+| `degradation.py` | φ tahmini, koşul sayısı tanılamaları, H2 modeli, duyarlılık |
+| `linalg.py` | Cholesky/QR, Ridge-SVD, gradyan inişi, PCA, LDA |
+| `models.py` | İç içe yarış bazlı ve pilot bazlı çapraz doğrulama |
+| `stats.py` | Metrikler, Wilcoxon + Holm, küme bootstrap, McNemar, VIF |
+| `explain.py` | SHAP, Kendall W, PCA/LDA deneyi, K-Means |
+| `run.py` | Tüm hattı çalıştırır |
+| `app.py` | Pit Wall panosu |
+
+### Bilinen sınırlılıklar
+
+- **Örneklem:** 24 yarış ve yarış başına 7–10 çift; küçük etkiler için istatistiksel güç sınırlıdır.
+- **MAD duyarlılığı:** şu an yalnızca dışlanan tur sayıları raporlanmaktadır; modellerin 2,5 ve 3,0 eşiklerinde yeniden çalıştırılması planlanmaktadır.
+- **Pit yolu startı:** grid'i 0 olan pilotlar son sıraya atanırken bir sıra eksik konumlanmaktadır (az sayıda çifti etkiler; düzeltme planlanmıştır).
+- **SHAP:** arka plan verisi 100 örnekle sınırlandırılmıştır (standart yaklaşım).
+
+---
+
+## Özet (BLM308 Ders Projesi)
 
 Bu çalışma, Formula 1 yarış telemetri verilerini CRISP-DM metodolojisi çerçevesinde analiz eden uçtan uca bir veri madenciliği sistemi sunmaktadır. FastF1 API aracılığıyla elde edilen 2025 sezonu yarış verileri üzerinde; 10 adımlı ön işleme, 11 türetilmiş özellik ve üç makine öğrenmesi algoritması (K-Means, Decision Tree, k-En Yakın Komşu) uygulanmıştır. Akademik değerlendirme kapsamında Stratified K-Fold Çapraz Doğrulama, GridSearchCV hiperparametre optimizasyonu, ROC/AUC analizi, SHAP tabanlı açıklanabilir yapay zeka, hata analizi ve üç istatistiksel hipotez testi gerçekleştirilmiştir. Bahrain GP 2025 üzerindeki deneysel sonuçlar; Decision Tree modelinin %90.5 (±6.7) çapraz doğrulama doğruluğu ve 0.804 AUC değeriyle kNN'e (0.849 ±0.011, AUC=0.618) üstünlük sağladığını göstermektedir. McNemar testi (p=1.000) ve Wilcoxon testi (p=1.000) iki model arasında istatistiksel olarak anlamlı bir fark olmadığını ortaya koymaktadır; bu bulgu veri setinin yapısal kısıtından (n≈20) kaynaklanmaktadır.
 
 ---
 
 ## İçindekiler
+
+**▶ [TÜBİTAK 2209-A Araştırma Modülü](#tubitak-2209a)**
 
 1. [Giriş ve Motivasyon](#1-giriş-ve-motivasyon)
 2. [Veri Seti](#2-veri-seti)
@@ -109,6 +214,8 @@ Formula 1, dünyanın en yüksek veri yoğunluklu spor dallarından biridir. Her
 İnternet yok              →  Pist karakterine göre üretilen simüle veri
                               devreye girer ([SIMULATED] logu görünür)
 ```
+
+> **Not (Ekim 2026):** F1 zamanlama arşivi artık F1 TV Access aboneliği gerektirmektedir; ayrıntı için araştırma modülündeki veri erişimi notuna bakınız.
 
 Tüm ham ve işlenmiş veriler `data/raw/` ve `data/processed/` dizinlerinde `.csv` formatında saklanır. Yeniden indirmeyi önleyen üç kademeli cache sistemi mevcuttur (bkz. Bölüm 8).
 
@@ -551,6 +658,9 @@ f1-race-intelligence-system/
 ├── README.md                       # Bu dosya
 ├── .gitignore
 │
+├── research/                    🔬 # TÜBİTAK 2209-A araştırma hattı + Pit Wall panosu
+│   └── output/                     # results.json, predictions.csv, pairs.csv …
+│
 ├── src/                            # Kaynak modüller
 │   ├── __init__.py
 │   ├── data_loader.py              # FastF1 çekme + lazy loading + simüle fallback
@@ -764,4 +874,4 @@ Bu proje **BLM308 Veri Madenciliği** dersi dönem projesi kapsamında hazırlan
 
 ---
 
-*Son güncelleme: Haziran 2026 | FastF1 2025 Sezonu | Python 3.10+ | scikit-learn 1.3+*
+*Son güncelleme: Kasım 2026 | FastF1 2025 Sezonu | Python 3.10+ | scikit-learn 1.3+*
