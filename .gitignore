@@ -45,3 +45,6 @@ Thumbs.db
 test_*.py
 validate_*.py
 debug_*.py
+data/research/
+
+__pycache__/

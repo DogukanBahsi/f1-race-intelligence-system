@@ -177,7 +177,9 @@ def _shap_tree_analysis(
         if isinstance(shap_values, list):
             sv = shap_values[1]  # pozitif sinif
         else:
-            sv = shap_values
+            sv = np.asarray(shap_values)
+            if sv.ndim == 3:
+                sv = sv[:, :, 1] if sv.shape[2] > 1 else sv[:, :, 0]
 
         mean_abs = np.abs(sv).mean(axis=0)
         importance_df = pd.DataFrame({
@@ -256,7 +258,7 @@ def _plot_shap_beeswarm(shap_vals: np.ndarray, X: np.ndarray,
         x_vals   = sv_col + np.random.uniform(-0.002, 0.002, len(sv_col))
         feat_vals = X[:, feat_idx]
         cmap     = plt.cm.RdBu_r
-        colors   = cmap((feat_vals - feat_vals.min()) / (feat_vals.ptp() + 1e-9))
+        colors   = cmap((feat_vals - feat_vals.min()) / (np.ptp(feat_vals) + 1e-9))
         ax.scatter(x_vals, [j] * len(sv_col), c=colors, s=50, alpha=0.8)
 
     ax.set_yticks(range(len(sorted_idx)))
