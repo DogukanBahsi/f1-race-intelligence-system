@@ -63,7 +63,7 @@ Bu modül, araştırma önerisindeki yöntemin uçtan uca uygulamasıdır ve dep
 | kNN | −0,0024 | 0,768 (1,000) | [−0,026; +0,020] | 0,049 |
 | Random Forest | −0,0097 | 0,241 (0,962) | [−0,023; +0,003] | 0,008 |
 
-Doğrusal olmayan modellerde M2'nin Brier skoru daha düşüktür ve ikincil McNemar testi RF ve kNN'de M2 lehine anlamlıdır; ancak yarış düzeyindeki fark 24 yarışlık örneklemde anlamlılık eşiğine ulaşmamıştır. Yakıt-düzeltilmiş temiz tempo (M3) ise tüm modellerde anlamlı iyileşme sağlamıştır (LR: Δ = −0,034, Holm p = 0,010). Yarış içi bilgi açıklayıcıdır; ancak bu bilgi önerilen bileşenlerden çok ham tempoda yoğunlaşmaktadır.
+Doğrusal olmayan modellerde M2'nin Brier skoru daha düşüktür ve ikincil McNemar testi RF ve kNN'de M2 lehine anlamlıdır; ancak yarış düzeyindeki fark 24 yarışlık örneklemde anlamlılık eşiğine ulaşmamıştır. Yakıt-düzeltilmiş temiz tempo (M3) ise karar ağacı dışındaki tüm modellerde anlamlı iyileşme sağlamıştır (LR: Δ = −0,034, Holm p = 0,010). Yarış içi bilgi açıklayıcıdır; ancak bu bilgi önerilen bileşenlerden çok ham tempoda yoğunlaşmaktadır.
 
 **H2 — Degradasyon hızı lastik bileşenine göre farklılaşıyor mu? → Desteklendi.**
 Wald χ²(2) = 44,48, p = 2,2 × 10⁻¹⁰ (20.847 tur, 459 pilot-yarış kümesi). φ ile düzeltilmiş eğimler: SOFT 0,062 · MEDIUM 0,043 · HARD 0,033 s/tur. φ = 0,0493 s/tur (%95 GA 0,044–0,056).
