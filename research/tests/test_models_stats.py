@@ -78,3 +78,57 @@ def test_results_check_catches_empty_official_results():
 
 def test_slug_is_stable_for_existing_files():
     assert slugify("São Paulo Grand Prix") == "s_o_paulo_grand_prix"  # mevcut dosya adlarıyla uyumlu
+
+
+def _toy_pred(effect=-0.05, n_races=10, seed=0):
+    rng = np.random.default_rng(seed)
+    rows = []
+    for r in range(n_races):
+        for k in range(8):
+            y = int(rng.random() < 0.5)
+            base = np.clip(0.5 + (y - 0.5) * 0.4 + rng.normal(0, 0.1), 0.02, 0.98)
+            better = np.clip(base + (y - 0.5) * 2 * -effect, 0.02, 0.98)
+            for s, p in (("M1", base), ("M2", better)):
+                rows.append(dict(race=f"r{r}", pair=f"p{k}", y=y, set=s, clf="lr", p_sym=p))
+    return pd.DataFrame(rows)
+
+
+def test_metric_ci_brackets_point_estimate():
+    from research.extra import metric_ci
+    out = metric_ci(_toy_pred(), n_boot=200)
+    for row in out:
+        lo, hi = row["brier_ci"]
+        assert lo <= row["brier"] <= hi
+        assert 0 <= row["auc_ci"][0] <= row["auc_ci"][1] <= 1
+
+
+def test_fold_confusion_counts_every_pair():
+    from research.extra import fold_confusion
+    pred = _toy_pred()
+    fc = pd.DataFrame(fold_confusion(pred))
+    assert (fc[["tn", "fp", "fn", "tp"]].sum(1) == 8).all()
+
+
+def test_power_grows_with_number_of_races():
+    from research.extra import power_curve, race_diffs
+    d = race_diffs(_toy_pred(effect=-0.02, n_races=24))
+    pw = power_curve(d, ns=(12, 48, 192), n_sim=300)
+    powers = [c["power"] for c in pw["curve"]]
+    assert powers == sorted(powers) and powers[-1] > 0.8
+
+
+def test_fast_metrics_match_sklearn_definitions():
+    from research.extra import _fast_metrics
+    rng = np.random.default_rng(9)
+    y = rng.integers(0, 2, 200)
+    p = np.clip(y * 0.6 + rng.uniform(0, 0.4, 200), 0, 1)
+    fast, ref = _fast_metrics(y, p), metrics(y, p)
+    for k in fast:
+        assert np.isclose(fast[k], ref[k], atol=1e-9), k
+
+
+def test_power_crossing_interpolates_between_grid_points():
+    from research.extra import _crossing
+    c = _crossing([dict(n_races=100, power=0.6), dict(n_races=200, power=1.0)])
+    assert c["races_for_80"] == 150 and c["races_for_80_bracket"] == [100, 200]
+    assert _crossing([dict(n_races=24, power=0.1)])["races_for_80"] is None

@@ -1,0 +1,5728 @@
+{
+ "created": "2026-12-12 20:57",
+ "n_boot": 2000,
+ "rf_trees": 100,
+ "metric_ci": [
+  {
+   "set": "B0",
+   "clf": "-",
+   "n_pairs": 190,
+   "brier": 0.25,
+   "brier_ci": [
+    0.25,
+    0.25
+   ],
+   "logloss": 0.6931471805599454,
+   "logloss_ci": [
+    0.6931471805599452,
+    0.6931471805599454
+   ],
+   "auc": 0.5,
+   "auc_ci": [
+    0.5,
+    0.5
+   ],
+   "bal_acc": 0.5,
+   "bal_acc_ci": [
+    0.5,
+    0.5
+   ],
+   "macro_f1": 0.3356643356643357,
+   "macro_f1_ci": [
+    0.30357142857142855,
+    0.3653862126245847
+   ],
+   "recall_0": 0.0,
+   "recall_0_ci": [
+    0.0,
+    0.0
+   ],
+   "recall_1": 1.0,
+   "recall_1_ci": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "set": "B1",
+   "clf": "lr",
+   "n_pairs": 190,
+   "brier": 0.1691946771798051,
+   "brier_ci": [
+    0.13896663807646525,
+    0.2031412219972915
+   ],
+   "logloss": 0.5137020944751948,
+   "logloss_ci": [
+    0.4344838256014947,
+    0.6017105125751839
+   ],
+   "auc": 0.8221963652482269,
+   "auc_ci": [
+    0.7528842496091714,
+    0.8842951010328581
+   ],
+   "bal_acc": 0.7419104609929078,
+   "bal_acc_ci": [
+    0.673814567667519,
+    0.8101346908492623
+   ],
+   "macro_f1": 0.741926541926542,
+   "macro_f1_ci": [
+    0.6731881595282433,
+    0.807912840216839
+   ],
+   "recall_0": 0.723404255319149,
+   "recall_0_ci": [
+    0.6344086021505376,
+    0.8132179675994107
+   ],
+   "recall_1": 0.7604166666666666,
+   "recall_1_ci": [
+    0.6736788399570355,
+    0.8387189469781238
+   ]
+  },
+  {
+   "set": "B1",
+   "clf": "dt",
+   "n_pairs": 190,
+   "brier": 0.16995978331986034,
+   "brier_ci": [
+    0.13949369495929928,
+    0.20829065337494204
+   ],
+   "logloss": 0.5110910966533753,
+   "logloss_ci": [
+    0.42575422938484725,
+    0.617599438079205
+   ],
+   "auc": 0.7977615248226951,
+   "auc_ci": [
+    0.724108321656139,
+    0.864127457436779
+   ],
+   "bal_acc": 0.6988031914893618,
+   "bal_acc_ci": [
+    0.6328500181494877,
+    0.754428694843394
+   ],
+   "macro_f1": 0.695538500463861,
+   "macro_f1_ci": [
+    0.6257482133226885,
+    0.7529611297556921
+   ],
+   "recall_0": 0.5851063829787234,
+   "recall_0_ci": [
+    0.5,
+    0.67
+   ],
+   "recall_1": 0.8125,
+   "recall_1_ci": [
+    0.7199906542056075,
+    0.8888888888888888
+   ]
+  },
+  {
+   "set": "B1",
+   "clf": "knn",
+   "n_pairs": 190,
+   "brier": 0.17561057405419359,
+   "brier_ci": [
+    0.14258983765854835,
+    0.2175079098772481
+   ],
+   "logloss": 0.539098842817285,
+   "logloss_ci": [
+    0.4408549430306009,
+    0.6611469288286146
+   ],
+   "auc": 0.7965425531914894,
+   "auc_ci": [
+    0.7150441100209419,
+    0.8642913856325818
+   ],
+   "bal_acc": 0.7103280141843972,
+   "bal_acc_ci": [
+    0.6434586612519891,
+    0.7755727844001793
+   ],
+   "macro_f1": 0.7103257103257103,
+   "macro_f1_ci": [
+    0.6421752852387366,
+    0.7730681925858797
+   ],
+   "recall_0": 0.6914893617021277,
+   "recall_0_ci": [
+    0.5959542230818826,
+    0.792458582604694
+   ],
+   "recall_1": 0.7291666666666666,
+   "recall_1_ci": [
+    0.639525893071206,
+    0.8035801820728291
+   ]
+  },
+  {
+   "set": "B1",
+   "clf": "rf",
+   "n_pairs": 190,
+   "brier": 0.1713308614074058,
+   "brier_ci": [
+    0.13915411753727178,
+    0.21248115605435186
+   ],
+   "logloss": 0.5196550920767768,
+   "logloss_ci": [
+    0.4296029411184308,
+    0.6362526540944485
+   ],
+   "auc": 0.7858488475177305,
+   "auc_ci": [
+    0.7036389001010467,
+    0.8575822609698708
+   ],
+   "bal_acc": 0.6999113475177305,
+   "bal_acc_ci": [
+    0.6370542857860978,
+    0.759786680198632
+   ],
+   "macro_f1": 0.6999251891053171,
+   "macro_f1_ci": [
+    0.6358568208925106,
+    0.7594548379871693
+   ],
+   "recall_0": 0.6914893617021277,
+   "recall_0_ci": [
+    0.61288676761027,
+    0.7742014547754585
+   ],
+   "recall_1": 0.7083333333333334,
+   "recall_1_ci": [
+    0.6224217356845652,
+    0.7865347836480994
+   ]
+  },
+  {
+   "set": "M1",
+   "clf": "lr",
+   "n_pairs": 190,
+   "brier": 0.17173364407784794,
+   "brier_ci": [
+    0.1405384731345161,
+    0.20949153161029005
+   ],
+   "logloss": 0.5777618347009285,
+   "logloss_ci": [
+    0.44184145925368207,
+    0.7886687106846023
+   ],
+   "auc": 0.8205895390070922,
+   "auc_ci": [
+    0.7421866517868144,
+    0.8836116774487889
+   ],
+   "bal_acc": 0.7419104609929078,
+   "bal_acc_ci": [
+    0.6726925923894644,
+    0.8072727427761611
+   ],
+   "macro_f1": 0.741926541926542,
+   "macro_f1_ci": [
+    0.6718625902805702,
+    0.8062173372668148
+   ],
+   "recall_0": 0.723404255319149,
+   "recall_0_ci": [
+    0.6341463414634146,
+    0.813953488372093
+   ],
+   "recall_1": 0.7604166666666666,
+   "recall_1_ci": [
+    0.6736842105263158,
+    0.8367402395740905
+   ]
+  },
+  {
+   "set": "M1",
+   "clf": "dt",
+   "n_pairs": 190,
+   "brier": 0.18760336091998417,
+   "brier_ci": [
+    0.15454662973573668,
+    0.22914341609974576
+   ],
+   "logloss": 0.5578315819934337,
+   "logloss_ci": [
+    0.46457564760160913,
+    0.677430168713421
+   ],
+   "auc": 0.7716090425531915,
+   "auc_ci": [
+    0.6858096740717551,
+    0.8433707918873778
+   ],
+   "bal_acc": 0.7098847517730497,
+   "bal_acc_ci": [
+    0.6423229008096639,
+    0.7681485753875112
+   ],
+   "macro_f1": 0.7091647880660155,
+   "macro_f1_ci": [
+    0.6413280815679605,
+    0.7675573017998327
+   ],
+   "recall_0": 0.648936170212766,
+   "recall_0_ci": [
+    0.5713901689708141,
+    0.7184732417712525
+   ],
+   "recall_1": 0.7708333333333334,
+   "recall_1_ci": [
+    0.6666666666666666,
+    0.864090311488673
+   ]
+  },
+  {
+   "set": "M1",
+   "clf": "knn",
+   "n_pairs": 190,
+   "brier": 0.17618761188687057,
+   "brier_ci": [
+    0.1426829258974503,
+    0.21595625811909513
+   ],
+   "logloss": 0.5288234600854296,
+   "logloss_ci": [
+    0.4380894143577622,
+    0.6399034309261431
+   ],
+   "auc": 0.7943262411347517,
+   "auc_ci": [
+    0.72035275123794,
+    0.8606954171024804
+   ],
+   "bal_acc": 0.6945921985815603,
+   "bal_acc_ci": [
+    0.6350884800187507,
+    0.7589964043309632
+   ],
+   "macro_f1": 0.6946014854229021,
+   "macro_f1_ci": [
+    0.6345483801952075,
+    0.756555659562212
+   ],
+   "recall_0": 0.6808510638297872,
+   "recall_0_ci": [
+    0.6216216216216216,
+    0.7472527472527473
+   ],
+   "recall_1": 0.7083333333333334,
+   "recall_1_ci": [
+    0.6138557605760576,
+    0.8020833333333334
+   ]
+  },
+  {
+   "set": "M1",
+   "clf": "rf",
+   "n_pairs": 190,
+   "brier": 0.17477165915222437,
+   "brier_ci": [
+    0.14303274915341738,
+    0.21110239170080944
+   ],
+   "logloss": 0.5313736177087918,
+   "logloss_ci": [
+    0.4490617841918212,
+    0.6287800383264435
+   ],
+   "auc": 0.8055186170212766,
+   "auc_ci": [
+    0.7346769142439585,
+    0.8715986555574264
+   ],
+   "bal_acc": 0.7209663120567376,
+   "bal_acc_ci": [
+    0.6523718413723174,
+    0.7827415808512151
+   ],
+   "macro_f1": 0.7209830705716107,
+   "macro_f1_ci": [
+    0.6505739476074759,
+    0.7810391393095579
+   ],
+   "recall_0": 0.7127659574468085,
+   "recall_0_ci": [
+    0.6464320625610949,
+    0.7826217915138816
+   ],
+   "recall_1": 0.7291666666666666,
+   "recall_1_ci": [
+    0.6274212715389186,
+    0.818205996131528
+   ]
+  },
+  {
+   "set": "M2",
+   "clf": "lr",
+   "n_pairs": 190,
+   "brier": 0.17561918933959716,
+   "brier_ci": [
+    0.1414047275578001,
+    0.21349383937551109
+   ],
+   "logloss": 0.6038913365514775,
+   "logloss_ci": [
+    0.45476061934334316,
+    0.8203622779923531
+   ],
+   "auc": 0.8149379432624113,
+   "auc_ci": [
+    0.7489665648178383,
+    0.8789859175887194
+   ],
+   "bal_acc": 0.7524379432624113,
+   "bal_acc_ci": [
+    0.6831510458629544,
+    0.8166992487309283
+   ],
+   "macro_f1": 0.7524601524601524,
+   "macro_f1_ci": [
+    0.6828795964074319,
+    0.8160331381823479
+   ],
+   "recall_0": 0.7340425531914894,
+   "recall_0_ci": [
+    0.6391597317103465,
+    0.8163265306122449
+   ],
+   "recall_1": 0.7708333333333334,
+   "recall_1_ci": [
+    0.6697247706422018,
+    0.8613940383400042
+   ]
+  },
+  {
+   "set": "M2",
+   "clf": "dt",
+   "n_pairs": 190,
+   "brier": 0.1802984352488715,
+   "brier_ci": [
+    0.14459699137426135,
+    0.2216297124547238
+   ],
+   "logloss": 0.6601510078427393,
+   "logloss_ci": [
+    0.470628020220082,
+    0.9068294931121801
+   ],
+   "auc": 0.8057402482269503,
+   "auc_ci": [
+    0.7338432581868088,
+    0.8694212622549019
+   ],
+   "bal_acc": 0.7521054964539007,
+   "bal_acc_ci": [
+    0.6899002431350114,
+    0.8100387692437453
+   ],
+   "macro_f1": 0.7517996609133105,
+   "macro_f1_ci": [
+    0.6894894738081696,
+    0.8101994476112122
+   ],
+   "recall_0": 0.7021276595744681,
+   "recall_0_ci": [
+    0.6404494382022472,
+    0.7669902912621359
+   ],
+   "recall_1": 0.8020833333333334,
+   "recall_1_ci": [
+    0.6976744186046512,
+    0.8877834467120179
+   ]
+  },
+  {
+   "set": "M2",
+   "clf": "knn",
+   "n_pairs": 190,
+   "brier": 0.173748884271734,
+   "brier_ci": [
+    0.14613221275896218,
+    0.20428176490973612
+   ],
+   "logloss": 0.531039851371309,
+   "logloss_ci": [
+    0.4615348802454047,
+    0.6120689122180034
+   ],
+   "auc": 0.8163231382978723,
+   "auc_ci": [
+    0.7509469576586824,
+    0.8778944654882155
+   ],
+   "bal_acc": 0.7685062056737588,
+   "bal_acc_ci": [
+    0.7045363113897597,
+    0.8295195142538202
+   ],
+   "macro_f1": 0.7684210526315789,
+   "macro_f1_ci": [
+    0.7033662560181252,
+    0.8285432712291414
+   ],
+   "recall_0": 0.776595744680851,
+   "recall_0_ci": [
+    0.6818181818181818,
+    0.8631578947368421
+   ],
+   "recall_1": 0.7604166666666666,
+   "recall_1_ci": [
+    0.6702100241280983,
+    0.8461538461538461
+   ]
+  },
+  {
+   "set": "M2",
+   "clf": "rf",
+   "n_pairs": 190,
+   "brier": 0.16505801205809398,
+   "brier_ci": [
+    0.13649146113917718,
+    0.1982875391957117
+   ],
+   "logloss": 0.5043521478797778,
+   "logloss_ci": [
+    0.4377901888526141,
+    0.5858966015915208
+   ],
+   "auc": 0.8314494680851064,
+   "auc_ci": [
+    0.7581614177202413,
+    0.8929335345643938
+   ],
+   "bal_acc": 0.7841312056737588,
+   "bal_acc_ci": [
+    0.7190035853522696,
+    0.8456640342307136
+   ],
+   "macro_f1": 0.7841567149704913,
+   "macro_f1_ci": [
+    0.7180110206759421,
+    0.8441700731683394
+   ],
+   "recall_0": 0.776595744680851,
+   "recall_0_ci": [
+    0.6960677749360613,
+    0.8494623655913979
+   ],
+   "recall_1": 0.7916666666666666,
+   "recall_1_ci": [
+    0.7011464628510488,
+    0.8723404255319149
+   ]
+  },
+  {
+   "set": "M2-",
+   "clf": "lr",
+   "n_pairs": 190,
+   "brier": 0.17958747965091063,
+   "brier_ci": [
+    0.1447916332052771,
+    0.21577725869800016
+   ],
+   "logloss": 0.6163697887854385,
+   "logloss_ci": [
+    0.46110550952280677,
+    0.8231322036319508
+   ],
+   "auc": 0.807845744680851,
+   "auc_ci": [
+    0.7417793515652409,
+    0.8720505412074727
+   ],
+   "bal_acc": 0.7471187943262412,
+   "bal_acc_ci": [
+    0.6779822112851898,
+    0.8147114024589271
+   ],
+   "macro_f1": 0.7471162377994676,
+   "macro_f1_ci": [
+    0.6757357854271565,
+    0.8155762757509928
+   ],
+   "recall_0": 0.723404255319149,
+   "recall_0_ci": [
+    0.6333088235294118,
+    0.8085359675785205
+   ],
+   "recall_1": 0.7708333333333334,
+   "recall_1_ci": [
+    0.6632653061224489,
+    0.8679297117976363
+   ]
+  },
+  {
+   "set": "M2-",
+   "clf": "dt",
+   "n_pairs": 190,
+   "brier": 0.1786774196556949,
+   "brier_ci": [
+    0.14391523626896627,
+    0.2233995790763935
+   ],
+   "logloss": 0.7122519693558292,
+   "logloss_ci": [
+    0.4558559084503824,
+    1.1098520574660746
+   ],
+   "auc": 0.8097850177304965,
+   "auc_ci": [
+    0.7309773582635669,
+    0.8722472063545114
+   ],
+   "bal_acc": 0.7574246453900709,
+   "bal_acc_ci": [
+    0.6904686333084391,
+    0.8161072497298074
+   ],
+   "macro_f1": 0.7572222222222222,
+   "macro_f1_ci": [
+    0.6898895033037118,
+    0.8146955325122114
+   ],
+   "recall_0": 0.7127659574468085,
+   "recall_0_ci": [
+    0.6511627906976745,
+    0.7788461538461539
+   ],
+   "recall_1": 0.8020833333333334,
+   "recall_1_ci": [
+    0.6913421153111874,
+    0.8900027472527472
+   ]
+  },
+  {
+   "set": "M2-",
+   "clf": "knn",
+   "n_pairs": 190,
+   "brier": 0.18085000841746893,
+   "brier_ci": [
+    0.1490706268206467,
+    0.2118595352231022
+   ],
+   "logloss": 0.6580595150236218,
+   "logloss_ci": [
+    0.4687034733678842,
+    0.9707655214716393
+   ],
+   "auc": 0.8096187943262412,
+   "auc_ci": [
+    0.7437284768839838,
+    0.8748606573703646
+   ],
+   "bal_acc": 0.7417996453900709,
+   "bal_acc_ci": [
+    0.6681877564408787,
+    0.8143384836203986
+   ],
+   "macro_f1": 0.7417547363457324,
+   "macro_f1_ci": [
+    0.6660095468912945,
+    0.8129365292733625
+   ],
+   "recall_0": 0.7127659574468085,
+   "recall_0_ci": [
+    0.6103737725688945,
+    0.8105601875977069
+   ],
+   "recall_1": 0.7708333333333334,
+   "recall_1_ci": [
+    0.6741511968734734,
+    0.8631578947368421
+   ]
+  },
+  {
+   "set": "M2-",
+   "clf": "rf",
+   "n_pairs": 190,
+   "brier": 0.16845757701038297,
+   "brier_ci": [
+    0.1379315782170878,
+    0.20431978354164654
+   ],
+   "logloss": 0.5141752558606714,
+   "logloss_ci": [
+    0.4409826520415415,
+    0.6012971866873195
+   ],
+   "auc": 0.826241134751773,
+   "auc_ci": [
+    0.747306808123766,
+    0.891845401509952
+   ],
+   "bal_acc": 0.7789228723404256,
+   "bal_acc_ci": [
+    0.7142818322981367,
+    0.8418736692069912
+   ],
+   "macro_f1": 0.7789228723404256,
+   "macro_f1_ci": [
+    0.7136549801028262,
+    0.8404895086174181
+   ],
+   "recall_0": 0.776595744680851,
+   "recall_0_ci": [
+    0.7021225450081833,
+    0.853938436329588
+   ],
+   "recall_1": 0.78125,
+   "recall_1_ci": [
+    0.6874811746987952,
+    0.8613940383400042
+   ]
+  },
+  {
+   "set": "M3",
+   "clf": "lr",
+   "n_pairs": 190,
+   "brier": 0.14199628527320476,
+   "brier_ci": [
+    0.11251589535543671,
+    0.17747239186662928
+   ],
+   "logloss": 0.5078616743485631,
+   "logloss_ci": [
+    0.3683898064932796,
+    0.7163042089407604
+   ],
+   "auc": 0.8737256205673758,
+   "auc_ci": [
+    0.8216633140585565,
+    0.9214616856357928
+   ],
+   "bal_acc": 0.7999778368794326,
+   "bal_acc_ci": [
+    0.7462131621727324,
+    0.8530579581486022
+   ],
+   "macro_f1": 0.7999778368794326,
+   "macro_f1_ci": [
+    0.7439428554978037,
+    0.8524487663713609
+   ],
+   "recall_0": 0.7978723404255319,
+   "recall_0_ci": [
+    0.7199878048780488,
+    0.8709677419354839
+   ],
+   "recall_1": 0.8020833333333334,
+   "recall_1_ci": [
+    0.717391304347826,
+    0.8785117530444633
+   ]
+  },
+  {
+   "set": "M3",
+   "clf": "dt",
+   "n_pairs": 190,
+   "brier": 0.15670757791042123,
+   "brier_ci": [
+    0.12044024700955173,
+    0.19256455970348443
+   ],
+   "logloss": 0.593486873987569,
+   "logloss_ci": [
+    0.38794852394234297,
+    0.9262214747621659
+   ],
+   "auc": 0.850177304964539,
+   "auc_ci": [
+    0.7886730623308548,
+    0.9099096091265713
+   ],
+   "bal_acc": 0.7686170212765957,
+   "bal_acc_ci": [
+    0.7078385702106929,
+    0.830113445485086
+   ],
+   "macro_f1": 0.768395390070922,
+   "macro_f1_ci": [
+    0.7072912168137517,
+    0.8289591167688606
+   ],
+   "recall_0": 0.7872340425531915,
+   "recall_0_ci": [
+    0.7078651685393258,
+    0.8658536585365854
+   ],
+   "recall_1": 0.75,
+   "recall_1_ci": [
+    0.6736788399570355,
+    0.8275862068965517
+   ]
+  },
+  {
+   "set": "M3",
+   "clf": "knn",
+   "n_pairs": 190,
+   "brier": 0.15050800583012625,
+   "brier_ci": [
+    0.12367493292999429,
+    0.17749004904725582
+   ],
+   "logloss": 0.46210019358571036,
+   "logloss_ci": [
+    0.3943394791503119,
+    0.5349908069525734
+   ],
+   "auc": 0.8638076241134752,
+   "auc_ci": [
+    0.8124692866923356,
+    0.9146699246749256
+   ],
+   "bal_acc": 0.7737145390070922,
+   "bal_acc_ci": [
+    0.7148359188147352,
+    0.8341272581403558
+   ],
+   "macro_f1": 0.7736779412172082,
+   "macro_f1_ci": [
+    0.7138258718980549,
+    0.8331980286666075
+   ],
+   "recall_0": 0.776595744680851,
+   "recall_0_ci": [
+    0.6883116883116883,
+    0.8588529411764704
+   ],
+   "recall_1": 0.7708333333333334,
+   "recall_1_ci": [
+    0.6888836477987421,
+    0.8529411764705882
+   ]
+  },
+  {
+   "set": "M3",
+   "clf": "rf",
+   "n_pairs": 190,
+   "brier": 0.14252539911552947,
+   "brier_ci": [
+    0.11206255801514277,
+    0.17471079706159862
+   ],
+   "logloss": 0.4472099692033045,
+   "logloss_ci": [
+    0.3727660519907883,
+    0.5244387272116351
+   ],
+   "auc": 0.8767730496453899,
+   "auc_ci": [
+    0.8174325501776889,
+    0.9327771528460923
+   ],
+   "bal_acc": 0.8054078014184397,
+   "bal_acc_ci": [
+    0.7388975718542372,
+    0.8684248120300752
+   ],
+   "macro_f1": 0.8052577633729465,
+   "macro_f1_ci": [
+    0.7388475853140276,
+    0.8677123570948371
+   ],
+   "recall_0": 0.8191489361702128,
+   "recall_0_ci": [
+    0.7411655773420479,
+    0.8958333333333334
+   ],
+   "recall_1": 0.7916666666666666,
+   "recall_1_ci": [
+    0.7142857142857143,
+    0.8653846153846154
+   ]
+  }
+ ],
+ "fold_confusion": [
+  {
+   "race": "01_australian_grand_prix",
+   "set": "B1",
+   "clf": "dt",
+   "tn": 0,
+   "fp": 1,
+   "fn": 0,
+   "tp": 3
+  },
+  {
+   "race": "01_australian_grand_prix",
+   "set": "B1",
+   "clf": "knn",
+   "tn": 1,
+   "fp": 0,
+   "fn": 0,
+   "tp": 3
+  },
+  {
+   "race": "01_australian_grand_prix",
+   "set": "B1",
+   "clf": "lr",
+   "tn": 1,
+   "fp": 0,
+   "fn": 0,
+   "tp": 3
+  },
+  {
+   "race": "01_australian_grand_prix",
+   "set": "B1",
+   "clf": "rf",
+   "tn": 1,
+   "fp": 0,
+   "fn": 0,
+   "tp": 3
+  },
+  {
+   "race": "01_australian_grand_prix",
+   "set": "M1",
+   "clf": "dt",
+   "tn": 0,
+   "fp": 1,
+   "fn": 0,
+   "tp": 3
+  },
+  {
+   "race": "01_australian_grand_prix",
+   "set": "M1",
+   "clf": "knn",
+   "tn": 1,
+   "fp": 0,
+   "fn": 2,
+   "tp": 1
+  },
+  {
+   "race": "01_australian_grand_prix",
+   "set": "M1",
+   "clf": "lr",
+   "tn": 1,
+   "fp": 0,
+   "fn": 0,
+   "tp": 3
+  },
+  {
+   "race": "01_australian_grand_prix",
+   "set": "M1",
+   "clf": "rf",
+   "tn": 1,
+   "fp": 0,
+   "fn": 1,
+   "tp": 2
+  },
+  {
+   "race": "01_australian_grand_prix",
+   "set": "M2",
+   "clf": "dt",
+   "tn": 1,
+   "fp": 0,
+   "fn": 1,
+   "tp": 2
+  },
+  {
+   "race": "01_australian_grand_prix",
+   "set": "M2",
+   "clf": "knn",
+   "tn": 1,
+   "fp": 0,
+   "fn": 0,
+   "tp": 3
+  },
+  {
+   "race": "01_australian_grand_prix",
+   "set": "M2",
+   "clf": "lr",
+   "tn": 1,
+   "fp": 0,
+   "fn": 1,
+   "tp": 2
+  },
+  {
+   "race": "01_australian_grand_prix",
+   "set": "M2",
+   "clf": "rf",
+   "tn": 1,
+   "fp": 0,
+   "fn": 1,
+   "tp": 2
+  },
+  {
+   "race": "01_australian_grand_prix",
+   "set": "M2-",
+   "clf": "dt",
+   "tn": 1,
+   "fp": 0,
+   "fn": 1,
+   "tp": 2
+  },
+  {
+   "race": "01_australian_grand_prix",
+   "set": "M2-",
+   "clf": "knn",
+   "tn": 1,
+   "fp": 0,
+   "fn": 0,
+   "tp": 3
+  },
+  {
+   "race": "01_australian_grand_prix",
+   "set": "M2-",
+   "clf": "lr",
+   "tn": 1,
+   "fp": 0,
+   "fn": 1,
+   "tp": 2
+  },
+  {
+   "race": "01_australian_grand_prix",
+   "set": "M2-",
+   "clf": "rf",
+   "tn": 1,
+   "fp": 0,
+   "fn": 1,
+   "tp": 2
+  },
+  {
+   "race": "01_australian_grand_prix",
+   "set": "M3",
+   "clf": "dt",
+   "tn": 1,
+   "fp": 0,
+   "fn": 1,
+   "tp": 2
+  },
+  {
+   "race": "01_australian_grand_prix",
+   "set": "M3",
+   "clf": "knn",
+   "tn": 1,
+   "fp": 0,
+   "fn": 2,
+   "tp": 1
+  },
+  {
+   "race": "01_australian_grand_prix",
+   "set": "M3",
+   "clf": "lr",
+   "tn": 1,
+   "fp": 0,
+   "fn": 2,
+   "tp": 1
+  },
+  {
+   "race": "01_australian_grand_prix",
+   "set": "M3",
+   "clf": "rf",
+   "tn": 1,
+   "fp": 0,
+   "fn": 1,
+   "tp": 2
+  },
+  {
+   "race": "02_chinese_grand_prix",
+   "set": "B1",
+   "clf": "dt",
+   "tn": 3,
+   "fp": 1,
+   "fn": 0,
+   "tp": 3
+  },
+  {
+   "race": "02_chinese_grand_prix",
+   "set": "B1",
+   "clf": "knn",
+   "tn": 3,
+   "fp": 1,
+   "fn": 2,
+   "tp": 1
+  },
+  {
+   "race": "02_chinese_grand_prix",
+   "set": "B1",
+   "clf": "lr",
+   "tn": 3,
+   "fp": 1,
+   "fn": 0,
+   "tp": 3
+  },
+  {
+   "race": "02_chinese_grand_prix",
+   "set": "B1",
+   "clf": "rf",
+   "tn": 3,
+   "fp": 1,
+   "fn": 2,
+   "tp": 1
+  },
+  {
+   "race": "02_chinese_grand_prix",
+   "set": "M1",
+   "clf": "dt",
+   "tn": 3,
+   "fp": 1,
+   "fn": 0,
+   "tp": 3
+  },
+  {
+   "race": "02_chinese_grand_prix",
+   "set": "M1",
+   "clf": "knn",
+   "tn": 3,
+   "fp": 1,
+   "fn": 2,
+   "tp": 1
+  },
+  {
+   "race": "02_chinese_grand_prix",
+   "set": "M1",
+   "clf": "lr",
+   "tn": 3,
+   "fp": 1,
+   "fn": 0,
+   "tp": 3
+  },
+  {
+   "race": "02_chinese_grand_prix",
+   "set": "M1",
+   "clf": "rf",
+   "tn": 3,
+   "fp": 1,
+   "fn": 0,
+   "tp": 3
+  },
+  {
+   "race": "02_chinese_grand_prix",
+   "set": "M2",
+   "clf": "dt",
+   "tn": 3,
+   "fp": 1,
+   "fn": 1,
+   "tp": 2
+  },
+  {
+   "race": "02_chinese_grand_prix",
+   "set": "M2",
+   "clf": "knn",
+   "tn": 3,
+   "fp": 1,
+   "fn": 1,
+   "tp": 2
+  },
+  {
+   "race": "02_chinese_grand_prix",
+   "set": "M2",
+   "clf": "lr",
+   "tn": 3,
+   "fp": 1,
+   "fn": 0,
+   "tp": 3
+  },
+  {
+   "race": "02_chinese_grand_prix",
+   "set": "M2",
+   "clf": "rf",
+   "tn": 3,
+   "fp": 1,
+   "fn": 1,
+   "tp": 2
+  },
+  {
+   "race": "02_chinese_grand_prix",
+   "set": "M2-",
+   "clf": "dt",
+   "tn": 3,
+   "fp": 1,
+   "fn": 1,
+   "tp": 2
+  },
+  {
+   "race": "02_chinese_grand_prix",
+   "set": "M2-",
+   "clf": "knn",
+   "tn": 3,
+   "fp": 1,
+   "fn": 1,
+   "tp": 2
+  },
+  {
+   "race": "02_chinese_grand_prix",
+   "set": "M2-",
+   "clf": "lr",
+   "tn": 3,
+   "fp": 1,
+   "fn": 0,
+   "tp": 3
+  },
+  {
+   "race": "02_chinese_grand_prix",
+   "set": "M2-",
+   "clf": "rf",
+   "tn": 3,
+   "fp": 1,
+   "fn": 1,
+   "tp": 2
+  },
+  {
+   "race": "02_chinese_grand_prix",
+   "set": "M3",
+   "clf": "dt",
+   "tn": 4,
+   "fp": 0,
+   "fn": 1,
+   "tp": 2
+  },
+  {
+   "race": "02_chinese_grand_prix",
+   "set": "M3",
+   "clf": "knn",
+   "tn": 4,
+   "fp": 0,
+   "fn": 1,
+   "tp": 2
+  },
+  {
+   "race": "02_chinese_grand_prix",
+   "set": "M3",
+   "clf": "lr",
+   "tn": 3,
+   "fp": 1,
+   "fn": 0,
+   "tp": 3
+  },
+  {
+   "race": "02_chinese_grand_prix",
+   "set": "M3",
+   "clf": "rf",
+   "tn": 3,
+   "fp": 1,
+   "fn": 1,
+   "tp": 2
+  },
+  {
+   "race": "03_japanese_grand_prix",
+   "set": "B1",
+   "clf": "dt",
+   "tn": 5,
+   "fp": 2,
+   "fn": 0,
+   "tp": 3
+  },
+  {
+   "race": "03_japanese_grand_prix",
+   "set": "B1",
+   "clf": "knn",
+   "tn": 7,
+   "fp": 0,
+   "fn": 0,
+   "tp": 3
+  },
+  {
+   "race": "03_japanese_grand_prix",
+   "set": "B1",
+   "clf": "lr",
+   "tn": 7,
+   "fp": 0,
+   "fn": 0,
+   "tp": 3
+  },
+  {
+   "race": "03_japanese_grand_prix",
+   "set": "B1",
+   "clf": "rf",
+   "tn": 7,
+   "fp": 0,
+   "fn": 0,
+   "tp": 3
+  },
+  {
+   "race": "03_japanese_grand_prix",
+   "set": "M1",
+   "clf": "dt",
+   "tn": 5,
+   "fp": 2,
+   "fn": 0,
+   "tp": 3
+  },
+  {
+   "race": "03_japanese_grand_prix",
+   "set": "M1",
+   "clf": "knn",
+   "tn": 5,
+   "fp": 2,
+   "fn": 0,
+   "tp": 3
+  },
+  {
+   "race": "03_japanese_grand_prix",
+   "set": "M1",
+   "clf": "lr",
+   "tn": 7,
+   "fp": 0,
+   "fn": 0,
+   "tp": 3
+  },
+  {
+   "race": "03_japanese_grand_prix",
+   "set": "M1",
+   "clf": "rf",
+   "tn": 5,
+   "fp": 2,
+   "fn": 0,
+   "tp": 3
+  },
+  {
+   "race": "03_japanese_grand_prix",
+   "set": "M2",
+   "clf": "dt",
+   "tn": 7,
+   "fp": 0,
+   "fn": 0,
+   "tp": 3
+  },
+  {
+   "race": "03_japanese_grand_prix",
+   "set": "M2",
+   "clf": "knn",
+   "tn": 7,
+   "fp": 0,
+   "fn": 0,
+   "tp": 3
+  },
+  {
+   "race": "03_japanese_grand_prix",
+   "set": "M2",
+   "clf": "lr",
+   "tn": 7,
+   "fp": 0,
+   "fn": 0,
+   "tp": 3
+  },
+  {
+   "race": "03_japanese_grand_prix",
+   "set": "M2",
+   "clf": "rf",
+   "tn": 7,
+   "fp": 0,
+   "fn": 0,
+   "tp": 3
+  },
+  {
+   "race": "03_japanese_grand_prix",
+   "set": "M2-",
+   "clf": "dt",
+   "tn": 7,
+   "fp": 0,
+   "fn": 0,
+   "tp": 3
+  },
+  {
+   "race": "03_japanese_grand_prix",
+   "set": "M2-",
+   "clf": "knn",
+   "tn": 7,
+   "fp": 0,
+   "fn": 0,
+   "tp": 3
+  },
+  {
+   "race": "03_japanese_grand_prix",
+   "set": "M2-",
+   "clf": "lr",
+   "tn": 7,
+   "fp": 0,
+   "fn": 1,
+   "tp": 2
+  },
+  {
+   "race": "03_japanese_grand_prix",
+   "set": "M2-",
+   "clf": "rf",
+   "tn": 7,
+   "fp": 0,
+   "fn": 0,
+   "tp": 3
+  },
+  {
+   "race": "03_japanese_grand_prix",
+   "set": "M3",
+   "clf": "dt",
+   "tn": 6,
+   "fp": 1,
+   "fn": 0,
+   "tp": 3
+  },
+  {
+   "race": "03_japanese_grand_prix",
+   "set": "M3",
+   "clf": "knn",
+   "tn": 7,
+   "fp": 0,
+   "fn": 0,
+   "tp": 3
+  },
+  {
+   "race": "03_japanese_grand_prix",
+   "set": "M3",
+   "clf": "lr",
+   "tn": 7,
+   "fp": 0,
+   "fn": 0,
+   "tp": 3
+  },
+  {
+   "race": "03_japanese_grand_prix",
+   "set": "M3",
+   "clf": "rf",
+   "tn": 7,
+   "fp": 0,
+   "fn": 0,
+   "tp": 3
+  },
+  {
+   "race": "04_bahrain_grand_prix",
+   "set": "B1",
+   "clf": "dt",
+   "tn": 3,
+   "fp": 1,
+   "fn": 0,
+   "tp": 4
+  },
+  {
+   "race": "04_bahrain_grand_prix",
+   "set": "B1",
+   "clf": "knn",
+   "tn": 4,
+   "fp": 0,
+   "fn": 0,
+   "tp": 4
+  },
+  {
+   "race": "04_bahrain_grand_prix",
+   "set": "B1",
+   "clf": "lr",
+   "tn": 4,
+   "fp": 0,
+   "fn": 0,
+   "tp": 4
+  },
+  {
+   "race": "04_bahrain_grand_prix",
+   "set": "B1",
+   "clf": "rf",
+   "tn": 3,
+   "fp": 1,
+   "fn": 0,
+   "tp": 4
+  },
+  {
+   "race": "04_bahrain_grand_prix",
+   "set": "M1",
+   "clf": "dt",
+   "tn": 3,
+   "fp": 1,
+   "fn": 0,
+   "tp": 4
+  },
+  {
+   "race": "04_bahrain_grand_prix",
+   "set": "M1",
+   "clf": "knn",
+   "tn": 3,
+   "fp": 1,
+   "fn": 0,
+   "tp": 4
+  },
+  {
+   "race": "04_bahrain_grand_prix",
+   "set": "M1",
+   "clf": "lr",
+   "tn": 4,
+   "fp": 0,
+   "fn": 0,
+   "tp": 4
+  },
+  {
+   "race": "04_bahrain_grand_prix",
+   "set": "M1",
+   "clf": "rf",
+   "tn": 4,
+   "fp": 0,
+   "fn": 0,
+   "tp": 4
+  },
+  {
+   "race": "04_bahrain_grand_prix",
+   "set": "M2",
+   "clf": "dt",
+   "tn": 4,
+   "fp": 0,
+   "fn": 0,
+   "tp": 4
+  },
+  {
+   "race": "04_bahrain_grand_prix",
+   "set": "M2",
+   "clf": "knn",
+   "tn": 4,
+   "fp": 0,
+   "fn": 0,
+   "tp": 4
+  },
+  {
+   "race": "04_bahrain_grand_prix",
+   "set": "M2",
+   "clf": "lr",
+   "tn": 4,
+   "fp": 0,
+   "fn": 0,
+   "tp": 4
+  },
+  {
+   "race": "04_bahrain_grand_prix",
+   "set": "M2",
+   "clf": "rf",
+   "tn": 4,
+   "fp": 0,
+   "fn": 0,
+   "tp": 4
+  },
+  {
+   "race": "04_bahrain_grand_prix",
+   "set": "M2-",
+   "clf": "dt",
+   "tn": 4,
+   "fp": 0,
+   "fn": 0,
+   "tp": 4
+  },
+  {
+   "race": "04_bahrain_grand_prix",
+   "set": "M2-",
+   "clf": "knn",
+   "tn": 4,
+   "fp": 0,
+   "fn": 0,
+   "tp": 4
+  },
+  {
+   "race": "04_bahrain_grand_prix",
+   "set": "M2-",
+   "clf": "lr",
+   "tn": 4,
+   "fp": 0,
+   "fn": 0,
+   "tp": 4
+  },
+  {
+   "race": "04_bahrain_grand_prix",
+   "set": "M2-",
+   "clf": "rf",
+   "tn": 4,
+   "fp": 0,
+   "fn": 0,
+   "tp": 4
+  },
+  {
+   "race": "04_bahrain_grand_prix",
+   "set": "M3",
+   "clf": "dt",
+   "tn": 4,
+   "fp": 0,
+   "fn": 0,
+   "tp": 4
+  },
+  {
+   "race": "04_bahrain_grand_prix",
+   "set": "M3",
+   "clf": "knn",
+   "tn": 4,
+   "fp": 0,
+   "fn": 0,
+   "tp": 4
+  },
+  {
+   "race": "04_bahrain_grand_prix",
+   "set": "M3",
+   "clf": "lr",
+   "tn": 4,
+   "fp": 0,
+   "fn": 0,
+   "tp": 4
+  },
+  {
+   "race": "04_bahrain_grand_prix",
+   "set": "M3",
+   "clf": "rf",
+   "tn": 4,
+   "fp": 0,
+   "fn": 0,
+   "tp": 4
+  },
+  {
+   "race": "05_saudi_arabian_grand_prix",
+   "set": "B1",
+   "clf": "dt",
+   "tn": 2,
+   "fp": 1,
+   "fn": 0,
+   "tp": 5
+  },
+  {
+   "race": "05_saudi_arabian_grand_prix",
+   "set": "B1",
+   "clf": "knn",
+   "tn": 2,
+   "fp": 1,
+   "fn": 1,
+   "tp": 4
+  },
+  {
+   "race": "05_saudi_arabian_grand_prix",
+   "set": "B1",
+   "clf": "lr",
+   "tn": 3,
+   "fp": 0,
+   "fn": 1,
+   "tp": 4
+  },
+  {
+   "race": "05_saudi_arabian_grand_prix",
+   "set": "B1",
+   "clf": "rf",
+   "tn": 2,
+   "fp": 1,
+   "fn": 1,
+   "tp": 4
+  },
+  {
+   "race": "05_saudi_arabian_grand_prix",
+   "set": "M1",
+   "clf": "dt",
+   "tn": 2,
+   "fp": 1,
+   "fn": 0,
+   "tp": 5
+  },
+  {
+   "race": "05_saudi_arabian_grand_prix",
+   "set": "M1",
+   "clf": "knn",
+   "tn": 3,
+   "fp": 0,
+   "fn": 0,
+   "tp": 5
+  },
+  {
+   "race": "05_saudi_arabian_grand_prix",
+   "set": "M1",
+   "clf": "lr",
+   "tn": 3,
+   "fp": 0,
+   "fn": 1,
+   "tp": 4
+  },
+  {
+   "race": "05_saudi_arabian_grand_prix",
+   "set": "M1",
+   "clf": "rf",
+   "tn": 3,
+   "fp": 0,
+   "fn": 1,
+   "tp": 4
+  },
+  {
+   "race": "05_saudi_arabian_grand_prix",
+   "set": "M2",
+   "clf": "dt",
+   "tn": 2,
+   "fp": 1,
+   "fn": 1,
+   "tp": 4
+  },
+  {
+   "race": "05_saudi_arabian_grand_prix",
+   "set": "M2",
+   "clf": "knn",
+   "tn": 1,
+   "fp": 2,
+   "fn": 1,
+   "tp": 4
+  },
+  {
+   "race": "05_saudi_arabian_grand_prix",
+   "set": "M2",
+   "clf": "lr",
+   "tn": 1,
+   "fp": 2,
+   "fn": 1,
+   "tp": 4
+  },
+  {
+   "race": "05_saudi_arabian_grand_prix",
+   "set": "M2",
+   "clf": "rf",
+   "tn": 3,
+   "fp": 0,
+   "fn": 1,
+   "tp": 4
+  },
+  {
+   "race": "05_saudi_arabian_grand_prix",
+   "set": "M2-",
+   "clf": "dt",
+   "tn": 2,
+   "fp": 1,
+   "fn": 1,
+   "tp": 4
+  },
+  {
+   "race": "05_saudi_arabian_grand_prix",
+   "set": "M2-",
+   "clf": "knn",
+   "tn": 1,
+   "fp": 2,
+   "fn": 1,
+   "tp": 4
+  },
+  {
+   "race": "05_saudi_arabian_grand_prix",
+   "set": "M2-",
+   "clf": "lr",
+   "tn": 1,
+   "fp": 2,
+   "fn": 1,
+   "tp": 4
+  },
+  {
+   "race": "05_saudi_arabian_grand_prix",
+   "set": "M2-",
+   "clf": "rf",
+   "tn": 3,
+   "fp": 0,
+   "fn": 1,
+   "tp": 4
+  },
+  {
+   "race": "05_saudi_arabian_grand_prix",
+   "set": "M3",
+   "clf": "dt",
+   "tn": 3,
+   "fp": 0,
+   "fn": 1,
+   "tp": 4
+  },
+  {
+   "race": "05_saudi_arabian_grand_prix",
+   "set": "M3",
+   "clf": "knn",
+   "tn": 2,
+   "fp": 1,
+   "fn": 0,
+   "tp": 5
+  },
+  {
+   "race": "05_saudi_arabian_grand_prix",
+   "set": "M3",
+   "clf": "lr",
+   "tn": 2,
+   "fp": 1,
+   "fn": 0,
+   "tp": 5
+  },
+  {
+   "race": "05_saudi_arabian_grand_prix",
+   "set": "M3",
+   "clf": "rf",
+   "tn": 3,
+   "fp": 0,
+   "fn": 1,
+   "tp": 4
+  },
+  {
+   "race": "06_miami_grand_prix",
+   "set": "B1",
+   "clf": "dt",
+   "tn": 1,
+   "fp": 4,
+   "fn": 0,
+   "tp": 1
+  },
+  {
+   "race": "06_miami_grand_prix",
+   "set": "B1",
+   "clf": "knn",
+   "tn": 2,
+   "fp": 3,
+   "fn": 0,
+   "tp": 1
+  },
+  {
+   "race": "06_miami_grand_prix",
+   "set": "B1",
+   "clf": "lr",
+   "tn": 2,
+   "fp": 3,
+   "fn": 0,
+   "tp": 1
+  },
+  {
+   "race": "06_miami_grand_prix",
+   "set": "B1",
+   "clf": "rf",
+   "tn": 2,
+   "fp": 3,
+   "fn": 0,
+   "tp": 1
+  },
+  {
+   "race": "06_miami_grand_prix",
+   "set": "M1",
+   "clf": "dt",
+   "tn": 2,
+   "fp": 3,
+   "fn": 0,
+   "tp": 1
+  },
+  {
+   "race": "06_miami_grand_prix",
+   "set": "M1",
+   "clf": "knn",
+   "tn": 3,
+   "fp": 2,
+   "fn": 0,
+   "tp": 1
+  },
+  {
+   "race": "06_miami_grand_prix",
+   "set": "M1",
+   "clf": "lr",
+   "tn": 2,
+   "fp": 3,
+   "fn": 0,
+   "tp": 1
+  },
+  {
+   "race": "06_miami_grand_prix",
+   "set": "M1",
+   "clf": "rf",
+   "tn": 2,
+   "fp": 3,
+   "fn": 0,
+   "tp": 1
+  },
+  {
+   "race": "06_miami_grand_prix",
+   "set": "M2",
+   "clf": "dt",
+   "tn": 3,
+   "fp": 2,
+   "fn": 0,
+   "tp": 1
+  },
+  {
+   "race": "06_miami_grand_prix",
+   "set": "M2",
+   "clf": "knn",
+   "tn": 5,
+   "fp": 0,
+   "fn": 0,
+   "tp": 1
+  },
+  {
+   "race": "06_miami_grand_prix",
+   "set": "M2",
+   "clf": "lr",
+   "tn": 5,
+   "fp": 0,
+   "fn": 0,
+   "tp": 1
+  },
+  {
+   "race": "06_miami_grand_prix",
+   "set": "M2",
+   "clf": "rf",
+   "tn": 4,
+   "fp": 1,
+   "fn": 0,
+   "tp": 1
+  },
+  {
+   "race": "06_miami_grand_prix",
+   "set": "M2-",
+   "clf": "dt",
+   "tn": 3,
+   "fp": 2,
+   "fn": 0,
+   "tp": 1
+  },
+  {
+   "race": "06_miami_grand_prix",
+   "set": "M2-",
+   "clf": "knn",
+   "tn": 2,
+   "fp": 3,
+   "fn": 0,
+   "tp": 1
+  },
+  {
+   "race": "06_miami_grand_prix",
+   "set": "M2-",
+   "clf": "lr",
+   "tn": 3,
+   "fp": 2,
+   "fn": 0,
+   "tp": 1
+  },
+  {
+   "race": "06_miami_grand_prix",
+   "set": "M2-",
+   "clf": "rf",
+   "tn": 4,
+   "fp": 1,
+   "fn": 0,
+   "tp": 1
+  },
+  {
+   "race": "06_miami_grand_prix",
+   "set": "M3",
+   "clf": "dt",
+   "tn": 5,
+   "fp": 0,
+   "fn": 0,
+   "tp": 1
+  },
+  {
+   "race": "06_miami_grand_prix",
+   "set": "M3",
+   "clf": "knn",
+   "tn": 5,
+   "fp": 0,
+   "fn": 0,
+   "tp": 1
+  },
+  {
+   "race": "06_miami_grand_prix",
+   "set": "M3",
+   "clf": "lr",
+   "tn": 5,
+   "fp": 0,
+   "fn": 0,
+   "tp": 1
+  },
+  {
+   "race": "06_miami_grand_prix",
+   "set": "M3",
+   "clf": "rf",
+   "tn": 5,
+   "fp": 0,
+   "fn": 0,
+   "tp": 1
+  },
+  {
+   "race": "07_emilia_romagna_grand_prix",
+   "set": "B1",
+   "clf": "dt",
+   "tn": 1,
+   "fp": 2,
+   "fn": 2,
+   "tp": 3
+  },
+  {
+   "race": "07_emilia_romagna_grand_prix",
+   "set": "B1",
+   "clf": "knn",
+   "tn": 1,
+   "fp": 2,
+   "fn": 2,
+   "tp": 3
+  },
+  {
+   "race": "07_emilia_romagna_grand_prix",
+   "set": "B1",
+   "clf": "lr",
+   "tn": 1,
+   "fp": 2,
+   "fn": 2,
+   "tp": 3
+  },
+  {
+   "race": "07_emilia_romagna_grand_prix",
+   "set": "B1",
+   "clf": "rf",
+   "tn": 1,
+   "fp": 2,
+   "fn": 2,
+   "tp": 3
+  },
+  {
+   "race": "07_emilia_romagna_grand_prix",
+   "set": "M1",
+   "clf": "dt",
+   "tn": 1,
+   "fp": 2,
+   "fn": 2,
+   "tp": 3
+  },
+  {
+   "race": "07_emilia_romagna_grand_prix",
+   "set": "M1",
+   "clf": "knn",
+   "tn": 1,
+   "fp": 2,
+   "fn": 2,
+   "tp": 3
+  },
+  {
+   "race": "07_emilia_romagna_grand_prix",
+   "set": "M1",
+   "clf": "lr",
+   "tn": 1,
+   "fp": 2,
+   "fn": 2,
+   "tp": 3
+  },
+  {
+   "race": "07_emilia_romagna_grand_prix",
+   "set": "M1",
+   "clf": "rf",
+   "tn": 1,
+   "fp": 2,
+   "fn": 2,
+   "tp": 3
+  },
+  {
+   "race": "07_emilia_romagna_grand_prix",
+   "set": "M2",
+   "clf": "dt",
+   "tn": 2,
+   "fp": 1,
+   "fn": 1,
+   "tp": 4
+  },
+  {
+   "race": "07_emilia_romagna_grand_prix",
+   "set": "M2",
+   "clf": "knn",
+   "tn": 1,
+   "fp": 2,
+   "fn": 2,
+   "tp": 3
+  },
+  {
+   "race": "07_emilia_romagna_grand_prix",
+   "set": "M2",
+   "clf": "lr",
+   "tn": 3,
+   "fp": 0,
+   "fn": 2,
+   "tp": 3
+  },
+  {
+   "race": "07_emilia_romagna_grand_prix",
+   "set": "M2",
+   "clf": "rf",
+   "tn": 1,
+   "fp": 2,
+   "fn": 2,
+   "tp": 3
+  },
+  {
+   "race": "07_emilia_romagna_grand_prix",
+   "set": "M2-",
+   "clf": "dt",
+   "tn": 2,
+   "fp": 1,
+   "fn": 1,
+   "tp": 4
+  },
+  {
+   "race": "07_emilia_romagna_grand_prix",
+   "set": "M2-",
+   "clf": "knn",
+   "tn": 2,
+   "fp": 1,
+   "fn": 1,
+   "tp": 4
+  },
+  {
+   "race": "07_emilia_romagna_grand_prix",
+   "set": "M2-",
+   "clf": "lr",
+   "tn": 2,
+   "fp": 1,
+   "fn": 2,
+   "tp": 3
+  },
+  {
+   "race": "07_emilia_romagna_grand_prix",
+   "set": "M2-",
+   "clf": "rf",
+   "tn": 1,
+   "fp": 2,
+   "fn": 2,
+   "tp": 3
+  },
+  {
+   "race": "07_emilia_romagna_grand_prix",
+   "set": "M3",
+   "clf": "dt",
+   "tn": 2,
+   "fp": 1,
+   "fn": 2,
+   "tp": 3
+  },
+  {
+   "race": "07_emilia_romagna_grand_prix",
+   "set": "M3",
+   "clf": "knn",
+   "tn": 1,
+   "fp": 2,
+   "fn": 2,
+   "tp": 3
+  },
+  {
+   "race": "07_emilia_romagna_grand_prix",
+   "set": "M3",
+   "clf": "lr",
+   "tn": 3,
+   "fp": 0,
+   "fn": 1,
+   "tp": 4
+  },
+  {
+   "race": "07_emilia_romagna_grand_prix",
+   "set": "M3",
+   "clf": "rf",
+   "tn": 2,
+   "fp": 1,
+   "fn": 2,
+   "tp": 3
+  },
+  {
+   "race": "08_monaco_grand_prix",
+   "set": "B1",
+   "clf": "dt",
+   "tn": 2,
+   "fp": 0,
+   "fn": 3,
+   "tp": 3
+  },
+  {
+   "race": "08_monaco_grand_prix",
+   "set": "B1",
+   "clf": "knn",
+   "tn": 2,
+   "fp": 0,
+   "fn": 2,
+   "tp": 4
+  },
+  {
+   "race": "08_monaco_grand_prix",
+   "set": "B1",
+   "clf": "lr",
+   "tn": 2,
+   "fp": 0,
+   "fn": 1,
+   "tp": 5
+  },
+  {
+   "race": "08_monaco_grand_prix",
+   "set": "B1",
+   "clf": "rf",
+   "tn": 2,
+   "fp": 0,
+   "fn": 2,
+   "tp": 4
+  },
+  {
+   "race": "08_monaco_grand_prix",
+   "set": "M1",
+   "clf": "dt",
+   "tn": 1,
+   "fp": 1,
+   "fn": 1,
+   "tp": 5
+  },
+  {
+   "race": "08_monaco_grand_prix",
+   "set": "M1",
+   "clf": "knn",
+   "tn": 2,
+   "fp": 0,
+   "fn": 2,
+   "tp": 4
+  },
+  {
+   "race": "08_monaco_grand_prix",
+   "set": "M1",
+   "clf": "lr",
+   "tn": 2,
+   "fp": 0,
+   "fn": 1,
+   "tp": 5
+  },
+  {
+   "race": "08_monaco_grand_prix",
+   "set": "M1",
+   "clf": "rf",
+   "tn": 2,
+   "fp": 0,
+   "fn": 1,
+   "tp": 5
+  },
+  {
+   "race": "08_monaco_grand_prix",
+   "set": "M2",
+   "clf": "dt",
+   "tn": 1,
+   "fp": 1,
+   "fn": 1,
+   "tp": 5
+  },
+  {
+   "race": "08_monaco_grand_prix",
+   "set": "M2",
+   "clf": "knn",
+   "tn": 2,
+   "fp": 0,
+   "fn": 2,
+   "tp": 4
+  },
+  {
+   "race": "08_monaco_grand_prix",
+   "set": "M2",
+   "clf": "lr",
+   "tn": 1,
+   "fp": 1,
+   "fn": 1,
+   "tp": 5
+  },
+  {
+   "race": "08_monaco_grand_prix",
+   "set": "M2",
+   "clf": "rf",
+   "tn": 2,
+   "fp": 0,
+   "fn": 1,
+   "tp": 5
+  },
+  {
+   "race": "08_monaco_grand_prix",
+   "set": "M2-",
+   "clf": "dt",
+   "tn": 1,
+   "fp": 1,
+   "fn": 1,
+   "tp": 5
+  },
+  {
+   "race": "08_monaco_grand_prix",
+   "set": "M2-",
+   "clf": "knn",
+   "tn": 1,
+   "fp": 1,
+   "fn": 1,
+   "tp": 5
+  },
+  {
+   "race": "08_monaco_grand_prix",
+   "set": "M2-",
+   "clf": "lr",
+   "tn": 1,
+   "fp": 1,
+   "fn": 1,
+   "tp": 5
+  },
+  {
+   "race": "08_monaco_grand_prix",
+   "set": "M2-",
+   "clf": "rf",
+   "tn": 2,
+   "fp": 0,
+   "fn": 1,
+   "tp": 5
+  },
+  {
+   "race": "08_monaco_grand_prix",
+   "set": "M3",
+   "clf": "dt",
+   "tn": 2,
+   "fp": 0,
+   "fn": 2,
+   "tp": 4
+  },
+  {
+   "race": "08_monaco_grand_prix",
+   "set": "M3",
+   "clf": "knn",
+   "tn": 2,
+   "fp": 0,
+   "fn": 2,
+   "tp": 4
+  },
+  {
+   "race": "08_monaco_grand_prix",
+   "set": "M3",
+   "clf": "lr",
+   "tn": 2,
+   "fp": 0,
+   "fn": 2,
+   "tp": 4
+  },
+  {
+   "race": "08_monaco_grand_prix",
+   "set": "M3",
+   "clf": "rf",
+   "tn": 2,
+   "fp": 0,
+   "fn": 1,
+   "tp": 5
+  },
+  {
+   "race": "09_spanish_grand_prix",
+   "set": "B1",
+   "clf": "dt",
+   "tn": 3,
+   "fp": 2,
+   "fn": 1,
+   "tp": 1
+  },
+  {
+   "race": "09_spanish_grand_prix",
+   "set": "B1",
+   "clf": "knn",
+   "tn": 3,
+   "fp": 2,
+   "fn": 1,
+   "tp": 1
+  },
+  {
+   "race": "09_spanish_grand_prix",
+   "set": "B1",
+   "clf": "lr",
+   "tn": 3,
+   "fp": 2,
+   "fn": 1,
+   "tp": 1
+  },
+  {
+   "race": "09_spanish_grand_prix",
+   "set": "B1",
+   "clf": "rf",
+   "tn": 3,
+   "fp": 2,
+   "fn": 1,
+   "tp": 1
+  },
+  {
+   "race": "09_spanish_grand_prix",
+   "set": "M1",
+   "clf": "dt",
+   "tn": 3,
+   "fp": 2,
+   "fn": 1,
+   "tp": 1
+  },
+  {
+   "race": "09_spanish_grand_prix",
+   "set": "M1",
+   "clf": "knn",
+   "tn": 3,
+   "fp": 2,
+   "fn": 1,
+   "tp": 1
+  },
+  {
+   "race": "09_spanish_grand_prix",
+   "set": "M1",
+   "clf": "lr",
+   "tn": 3,
+   "fp": 2,
+   "fn": 1,
+   "tp": 1
+  },
+  {
+   "race": "09_spanish_grand_prix",
+   "set": "M1",
+   "clf": "rf",
+   "tn": 3,
+   "fp": 2,
+   "fn": 1,
+   "tp": 1
+  },
+  {
+   "race": "09_spanish_grand_prix",
+   "set": "M2",
+   "clf": "dt",
+   "tn": 3,
+   "fp": 2,
+   "fn": 0,
+   "tp": 2
+  },
+  {
+   "race": "09_spanish_grand_prix",
+   "set": "M2",
+   "clf": "knn",
+   "tn": 3,
+   "fp": 2,
+   "fn": 0,
+   "tp": 2
+  },
+  {
+   "race": "09_spanish_grand_prix",
+   "set": "M2",
+   "clf": "lr",
+   "tn": 3,
+   "fp": 2,
+   "fn": 1,
+   "tp": 1
+  },
+  {
+   "race": "09_spanish_grand_prix",
+   "set": "M2",
+   "clf": "rf",
+   "tn": 3,
+   "fp": 2,
+   "fn": 1,
+   "tp": 1
+  },
+  {
+   "race": "09_spanish_grand_prix",
+   "set": "M2-",
+   "clf": "dt",
+   "tn": 3,
+   "fp": 2,
+   "fn": 0,
+   "tp": 2
+  },
+  {
+   "race": "09_spanish_grand_prix",
+   "set": "M2-",
+   "clf": "knn",
+   "tn": 3,
+   "fp": 2,
+   "fn": 0,
+   "tp": 2
+  },
+  {
+   "race": "09_spanish_grand_prix",
+   "set": "M2-",
+   "clf": "lr",
+   "tn": 3,
+   "fp": 2,
+   "fn": 2,
+   "tp": 0
+  },
+  {
+   "race": "09_spanish_grand_prix",
+   "set": "M2-",
+   "clf": "rf",
+   "tn": 3,
+   "fp": 2,
+   "fn": 1,
+   "tp": 1
+  },
+  {
+   "race": "09_spanish_grand_prix",
+   "set": "M3",
+   "clf": "dt",
+   "tn": 4,
+   "fp": 1,
+   "fn": 1,
+   "tp": 1
+  },
+  {
+   "race": "09_spanish_grand_prix",
+   "set": "M3",
+   "clf": "knn",
+   "tn": 3,
+   "fp": 2,
+   "fn": 0,
+   "tp": 2
+  },
+  {
+   "race": "09_spanish_grand_prix",
+   "set": "M3",
+   "clf": "lr",
+   "tn": 4,
+   "fp": 1,
+   "fn": 1,
+   "tp": 1
+  },
+  {
+   "race": "09_spanish_grand_prix",
+   "set": "M3",
+   "clf": "rf",
+   "tn": 3,
+   "fp": 2,
+   "fn": 0,
+   "tp": 2
+  },
+  {
+   "race": "10_canadian_grand_prix",
+   "set": "B1",
+   "clf": "dt",
+   "tn": 2,
+   "fp": 1,
+   "fn": 0,
+   "tp": 5
+  },
+  {
+   "race": "10_canadian_grand_prix",
+   "set": "B1",
+   "clf": "knn",
+   "tn": 2,
+   "fp": 1,
+   "fn": 1,
+   "tp": 4
+  },
+  {
+   "race": "10_canadian_grand_prix",
+   "set": "B1",
+   "clf": "lr",
+   "tn": 2,
+   "fp": 1,
+   "fn": 1,
+   "tp": 4
+  },
+  {
+   "race": "10_canadian_grand_prix",
+   "set": "B1",
+   "clf": "rf",
+   "tn": 2,
+   "fp": 1,
+   "fn": 1,
+   "tp": 4
+  },
+  {
+   "race": "10_canadian_grand_prix",
+   "set": "M1",
+   "clf": "dt",
+   "tn": 2,
+   "fp": 1,
+   "fn": 1,
+   "tp": 4
+  },
+  {
+   "race": "10_canadian_grand_prix",
+   "set": "M1",
+   "clf": "knn",
+   "tn": 2,
+   "fp": 1,
+   "fn": 1,
+   "tp": 4
+  },
+  {
+   "race": "10_canadian_grand_prix",
+   "set": "M1",
+   "clf": "lr",
+   "tn": 2,
+   "fp": 1,
+   "fn": 1,
+   "tp": 4
+  },
+  {
+   "race": "10_canadian_grand_prix",
+   "set": "M1",
+   "clf": "rf",
+   "tn": 2,
+   "fp": 1,
+   "fn": 1,
+   "tp": 4
+  },
+  {
+   "race": "10_canadian_grand_prix",
+   "set": "M2",
+   "clf": "dt",
+   "tn": 2,
+   "fp": 1,
+   "fn": 1,
+   "tp": 4
+  },
+  {
+   "race": "10_canadian_grand_prix",
+   "set": "M2",
+   "clf": "knn",
+   "tn": 1,
+   "fp": 2,
+   "fn": 0,
+   "tp": 5
+  },
+  {
+   "race": "10_canadian_grand_prix",
+   "set": "M2",
+   "clf": "lr",
+   "tn": 1,
+   "fp": 2,
+   "fn": 0,
+   "tp": 5
+  },
+  {
+   "race": "10_canadian_grand_prix",
+   "set": "M2",
+   "clf": "rf",
+   "tn": 2,
+   "fp": 1,
+   "fn": 0,
+   "tp": 5
+  },
+  {
+   "race": "10_canadian_grand_prix",
+   "set": "M2-",
+   "clf": "dt",
+   "tn": 2,
+   "fp": 1,
+   "fn": 1,
+   "tp": 4
+  },
+  {
+   "race": "10_canadian_grand_prix",
+   "set": "M2-",
+   "clf": "knn",
+   "tn": 1,
+   "fp": 2,
+   "fn": 0,
+   "tp": 5
+  },
+  {
+   "race": "10_canadian_grand_prix",
+   "set": "M2-",
+   "clf": "lr",
+   "tn": 1,
+   "fp": 2,
+   "fn": 0,
+   "tp": 5
+  },
+  {
+   "race": "10_canadian_grand_prix",
+   "set": "M2-",
+   "clf": "rf",
+   "tn": 2,
+   "fp": 1,
+   "fn": 0,
+   "tp": 5
+  },
+  {
+   "race": "10_canadian_grand_prix",
+   "set": "M3",
+   "clf": "dt",
+   "tn": 3,
+   "fp": 0,
+   "fn": 1,
+   "tp": 4
+  },
+  {
+   "race": "10_canadian_grand_prix",
+   "set": "M3",
+   "clf": "knn",
+   "tn": 1,
+   "fp": 2,
+   "fn": 0,
+   "tp": 5
+  },
+  {
+   "race": "10_canadian_grand_prix",
+   "set": "M3",
+   "clf": "lr",
+   "tn": 2,
+   "fp": 1,
+   "fn": 0,
+   "tp": 5
+  },
+  {
+   "race": "10_canadian_grand_prix",
+   "set": "M3",
+   "clf": "rf",
+   "tn": 3,
+   "fp": 0,
+   "fn": 0,
+   "tp": 5
+  },
+  {
+   "race": "11_austrian_grand_prix",
+   "set": "B1",
+   "clf": "dt",
+   "tn": 1,
+   "fp": 1,
+   "fn": 0,
+   "tp": 5
+  },
+  {
+   "race": "11_austrian_grand_prix",
+   "set": "B1",
+   "clf": "knn",
+   "tn": 1,
+   "fp": 1,
+   "fn": 0,
+   "tp": 5
+  },
+  {
+   "race": "11_austrian_grand_prix",
+   "set": "B1",
+   "clf": "lr",
+   "tn": 1,
+   "fp": 1,
+   "fn": 0,
+   "tp": 5
+  },
+  {
+   "race": "11_austrian_grand_prix",
+   "set": "B1",
+   "clf": "rf",
+   "tn": 2,
+   "fp": 0,
+   "fn": 2,
+   "tp": 3
+  },
+  {
+   "race": "11_austrian_grand_prix",
+   "set": "M1",
+   "clf": "dt",
+   "tn": 1,
+   "fp": 1,
+   "fn": 0,
+   "tp": 5
+  },
+  {
+   "race": "11_austrian_grand_prix",
+   "set": "M1",
+   "clf": "knn",
+   "tn": 2,
+   "fp": 0,
+   "fn": 1,
+   "tp": 4
+  },
+  {
+   "race": "11_austrian_grand_prix",
+   "set": "M1",
+   "clf": "lr",
+   "tn": 1,
+   "fp": 1,
+   "fn": 0,
+   "tp": 5
+  },
+  {
+   "race": "11_austrian_grand_prix",
+   "set": "M1",
+   "clf": "rf",
+   "tn": 1,
+   "fp": 1,
+   "fn": 0,
+   "tp": 5
+  },
+  {
+   "race": "11_austrian_grand_prix",
+   "set": "M2",
+   "clf": "dt",
+   "tn": 1,
+   "fp": 1,
+   "fn": 0,
+   "tp": 5
+  },
+  {
+   "race": "11_austrian_grand_prix",
+   "set": "M2",
+   "clf": "knn",
+   "tn": 1,
+   "fp": 1,
+   "fn": 0,
+   "tp": 5
+  },
+  {
+   "race": "11_austrian_grand_prix",
+   "set": "M2",
+   "clf": "lr",
+   "tn": 1,
+   "fp": 1,
+   "fn": 0,
+   "tp": 5
+  },
+  {
+   "race": "11_austrian_grand_prix",
+   "set": "M2",
+   "clf": "rf",
+   "tn": 1,
+   "fp": 1,
+   "fn": 0,
+   "tp": 5
+  },
+  {
+   "race": "11_austrian_grand_prix",
+   "set": "M2-",
+   "clf": "dt",
+   "tn": 1,
+   "fp": 1,
+   "fn": 0,
+   "tp": 5
+  },
+  {
+   "race": "11_austrian_grand_prix",
+   "set": "M2-",
+   "clf": "knn",
+   "tn": 1,
+   "fp": 1,
+   "fn": 0,
+   "tp": 5
+  },
+  {
+   "race": "11_austrian_grand_prix",
+   "set": "M2-",
+   "clf": "lr",
+   "tn": 1,
+   "fp": 1,
+   "fn": 0,
+   "tp": 5
+  },
+  {
+   "race": "11_austrian_grand_prix",
+   "set": "M2-",
+   "clf": "rf",
+   "tn": 1,
+   "fp": 1,
+   "fn": 0,
+   "tp": 5
+  },
+  {
+   "race": "11_austrian_grand_prix",
+   "set": "M3",
+   "clf": "dt",
+   "tn": 1,
+   "fp": 1,
+   "fn": 0,
+   "tp": 5
+  },
+  {
+   "race": "11_austrian_grand_prix",
+   "set": "M3",
+   "clf": "knn",
+   "tn": 2,
+   "fp": 0,
+   "fn": 0,
+   "tp": 5
+  },
+  {
+   "race": "11_austrian_grand_prix",
+   "set": "M3",
+   "clf": "lr",
+   "tn": 2,
+   "fp": 0,
+   "fn": 1,
+   "tp": 4
+  },
+  {
+   "race": "11_austrian_grand_prix",
+   "set": "M3",
+   "clf": "rf",
+   "tn": 2,
+   "fp": 0,
+   "fn": 0,
+   "tp": 5
+  },
+  {
+   "race": "12_british_grand_prix",
+   "set": "B1",
+   "clf": "dt",
+   "tn": 0,
+   "fp": 2,
+   "fn": 3,
+   "tp": 1
+  },
+  {
+   "race": "12_british_grand_prix",
+   "set": "B1",
+   "clf": "knn",
+   "tn": 1,
+   "fp": 1,
+   "fn": 3,
+   "tp": 1
+  },
+  {
+   "race": "12_british_grand_prix",
+   "set": "B1",
+   "clf": "lr",
+   "tn": 1,
+   "fp": 1,
+   "fn": 3,
+   "tp": 1
+  },
+  {
+   "race": "12_british_grand_prix",
+   "set": "B1",
+   "clf": "rf",
+   "tn": 1,
+   "fp": 1,
+   "fn": 3,
+   "tp": 1
+  },
+  {
+   "race": "12_british_grand_prix",
+   "set": "M1",
+   "clf": "dt",
+   "tn": 0,
+   "fp": 2,
+   "fn": 3,
+   "tp": 1
+  },
+  {
+   "race": "12_british_grand_prix",
+   "set": "M1",
+   "clf": "knn",
+   "tn": 1,
+   "fp": 1,
+   "fn": 3,
+   "tp": 1
+  },
+  {
+   "race": "12_british_grand_prix",
+   "set": "M1",
+   "clf": "lr",
+   "tn": 1,
+   "fp": 1,
+   "fn": 3,
+   "tp": 1
+  },
+  {
+   "race": "12_british_grand_prix",
+   "set": "M1",
+   "clf": "rf",
+   "tn": 1,
+   "fp": 1,
+   "fn": 3,
+   "tp": 1
+  },
+  {
+   "race": "12_british_grand_prix",
+   "set": "M2",
+   "clf": "dt",
+   "tn": 1,
+   "fp": 1,
+   "fn": 3,
+   "tp": 1
+  },
+  {
+   "race": "12_british_grand_prix",
+   "set": "M2",
+   "clf": "knn",
+   "tn": 1,
+   "fp": 1,
+   "fn": 3,
+   "tp": 1
+  },
+  {
+   "race": "12_british_grand_prix",
+   "set": "M2",
+   "clf": "lr",
+   "tn": 1,
+   "fp": 1,
+   "fn": 3,
+   "tp": 1
+  },
+  {
+   "race": "12_british_grand_prix",
+   "set": "M2",
+   "clf": "rf",
+   "tn": 2,
+   "fp": 0,
+   "fn": 3,
+   "tp": 1
+  },
+  {
+   "race": "12_british_grand_prix",
+   "set": "M2-",
+   "clf": "dt",
+   "tn": 1,
+   "fp": 1,
+   "fn": 3,
+   "tp": 1
+  },
+  {
+   "race": "12_british_grand_prix",
+   "set": "M2-",
+   "clf": "knn",
+   "tn": 0,
+   "fp": 2,
+   "fn": 3,
+   "tp": 1
+  },
+  {
+   "race": "12_british_grand_prix",
+   "set": "M2-",
+   "clf": "lr",
+   "tn": 1,
+   "fp": 1,
+   "fn": 3,
+   "tp": 1
+  },
+  {
+   "race": "12_british_grand_prix",
+   "set": "M2-",
+   "clf": "rf",
+   "tn": 2,
+   "fp": 0,
+   "fn": 3,
+   "tp": 1
+  },
+  {
+   "race": "12_british_grand_prix",
+   "set": "M3",
+   "clf": "dt",
+   "tn": 1,
+   "fp": 1,
+   "fn": 1,
+   "tp": 3
+  },
+  {
+   "race": "12_british_grand_prix",
+   "set": "M3",
+   "clf": "knn",
+   "tn": 1,
+   "fp": 1,
+   "fn": 2,
+   "tp": 2
+  },
+  {
+   "race": "12_british_grand_prix",
+   "set": "M3",
+   "clf": "lr",
+   "tn": 1,
+   "fp": 1,
+   "fn": 1,
+   "tp": 3
+  },
+  {
+   "race": "12_british_grand_prix",
+   "set": "M3",
+   "clf": "rf",
+   "tn": 2,
+   "fp": 0,
+   "fn": 2,
+   "tp": 2
+  },
+  {
+   "race": "13_belgian_grand_prix",
+   "set": "B1",
+   "clf": "dt",
+   "tn": 3,
+   "fp": 2,
+   "fn": 1,
+   "tp": 4
+  },
+  {
+   "race": "13_belgian_grand_prix",
+   "set": "B1",
+   "clf": "knn",
+   "tn": 3,
+   "fp": 2,
+   "fn": 1,
+   "tp": 4
+  },
+  {
+   "race": "13_belgian_grand_prix",
+   "set": "B1",
+   "clf": "lr",
+   "tn": 3,
+   "fp": 2,
+   "fn": 1,
+   "tp": 4
+  },
+  {
+   "race": "13_belgian_grand_prix",
+   "set": "B1",
+   "clf": "rf",
+   "tn": 3,
+   "fp": 2,
+   "fn": 1,
+   "tp": 4
+  },
+  {
+   "race": "13_belgian_grand_prix",
+   "set": "M1",
+   "clf": "dt",
+   "tn": 3,
+   "fp": 2,
+   "fn": 1,
+   "tp": 4
+  },
+  {
+   "race": "13_belgian_grand_prix",
+   "set": "M1",
+   "clf": "knn",
+   "tn": 2,
+   "fp": 3,
+   "fn": 1,
+   "tp": 4
+  },
+  {
+   "race": "13_belgian_grand_prix",
+   "set": "M1",
+   "clf": "lr",
+   "tn": 3,
+   "fp": 2,
+   "fn": 1,
+   "tp": 4
+  },
+  {
+   "race": "13_belgian_grand_prix",
+   "set": "M1",
+   "clf": "rf",
+   "tn": 3,
+   "fp": 2,
+   "fn": 1,
+   "tp": 4
+  },
+  {
+   "race": "13_belgian_grand_prix",
+   "set": "M2",
+   "clf": "dt",
+   "tn": 3,
+   "fp": 2,
+   "fn": 1,
+   "tp": 4
+  },
+  {
+   "race": "13_belgian_grand_prix",
+   "set": "M2",
+   "clf": "knn",
+   "tn": 3,
+   "fp": 2,
+   "fn": 1,
+   "tp": 4
+  },
+  {
+   "race": "13_belgian_grand_prix",
+   "set": "M2",
+   "clf": "lr",
+   "tn": 2,
+   "fp": 3,
+   "fn": 2,
+   "tp": 3
+  },
+  {
+   "race": "13_belgian_grand_prix",
+   "set": "M2",
+   "clf": "rf",
+   "tn": 3,
+   "fp": 2,
+   "fn": 1,
+   "tp": 4
+  },
+  {
+   "race": "13_belgian_grand_prix",
+   "set": "M2-",
+   "clf": "dt",
+   "tn": 4,
+   "fp": 1,
+   "fn": 1,
+   "tp": 4
+  },
+  {
+   "race": "13_belgian_grand_prix",
+   "set": "M2-",
+   "clf": "knn",
+   "tn": 3,
+   "fp": 2,
+   "fn": 1,
+   "tp": 4
+  },
+  {
+   "race": "13_belgian_grand_prix",
+   "set": "M2-",
+   "clf": "lr",
+   "tn": 2,
+   "fp": 3,
+   "fn": 2,
+   "tp": 3
+  },
+  {
+   "race": "13_belgian_grand_prix",
+   "set": "M2-",
+   "clf": "rf",
+   "tn": 3,
+   "fp": 2,
+   "fn": 1,
+   "tp": 4
+  },
+  {
+   "race": "13_belgian_grand_prix",
+   "set": "M3",
+   "clf": "dt",
+   "tn": 2,
+   "fp": 3,
+   "fn": 1,
+   "tp": 4
+  },
+  {
+   "race": "13_belgian_grand_prix",
+   "set": "M3",
+   "clf": "knn",
+   "tn": 2,
+   "fp": 3,
+   "fn": 1,
+   "tp": 4
+  },
+  {
+   "race": "13_belgian_grand_prix",
+   "set": "M3",
+   "clf": "lr",
+   "tn": 2,
+   "fp": 3,
+   "fn": 1,
+   "tp": 4
+  },
+  {
+   "race": "13_belgian_grand_prix",
+   "set": "M3",
+   "clf": "rf",
+   "tn": 4,
+   "fp": 1,
+   "fn": 1,
+   "tp": 4
+  },
+  {
+   "race": "14_hungarian_grand_prix",
+   "set": "B1",
+   "clf": "dt",
+   "tn": 4,
+   "fp": 2,
+   "fn": 0,
+   "tp": 3
+  },
+  {
+   "race": "14_hungarian_grand_prix",
+   "set": "B1",
+   "clf": "knn",
+   "tn": 6,
+   "fp": 0,
+   "fn": 1,
+   "tp": 2
+  },
+  {
+   "race": "14_hungarian_grand_prix",
+   "set": "B1",
+   "clf": "lr",
+   "tn": 6,
+   "fp": 0,
+   "fn": 1,
+   "tp": 2
+  },
+  {
+   "race": "14_hungarian_grand_prix",
+   "set": "B1",
+   "clf": "rf",
+   "tn": 5,
+   "fp": 1,
+   "fn": 1,
+   "tp": 2
+  },
+  {
+   "race": "14_hungarian_grand_prix",
+   "set": "M1",
+   "clf": "dt",
+   "tn": 5,
+   "fp": 1,
+   "fn": 2,
+   "tp": 1
+  },
+  {
+   "race": "14_hungarian_grand_prix",
+   "set": "M1",
+   "clf": "knn",
+   "tn": 4,
+   "fp": 2,
+   "fn": 1,
+   "tp": 2
+  },
+  {
+   "race": "14_hungarian_grand_prix",
+   "set": "M1",
+   "clf": "lr",
+   "tn": 6,
+   "fp": 0,
+   "fn": 1,
+   "tp": 2
+  },
+  {
+   "race": "14_hungarian_grand_prix",
+   "set": "M1",
+   "clf": "rf",
+   "tn": 5,
+   "fp": 1,
+   "fn": 1,
+   "tp": 2
+  },
+  {
+   "race": "14_hungarian_grand_prix",
+   "set": "M2",
+   "clf": "dt",
+   "tn": 4,
+   "fp": 2,
+   "fn": 1,
+   "tp": 2
+  },
+  {
+   "race": "14_hungarian_grand_prix",
+   "set": "M2",
+   "clf": "knn",
+   "tn": 6,
+   "fp": 0,
+   "fn": 1,
+   "tp": 2
+  },
+  {
+   "race": "14_hungarian_grand_prix",
+   "set": "M2",
+   "clf": "lr",
+   "tn": 5,
+   "fp": 1,
+   "fn": 1,
+   "tp": 2
+  },
+  {
+   "race": "14_hungarian_grand_prix",
+   "set": "M2",
+   "clf": "rf",
+   "tn": 6,
+   "fp": 0,
+   "fn": 0,
+   "tp": 3
+  },
+  {
+   "race": "14_hungarian_grand_prix",
+   "set": "M2-",
+   "clf": "dt",
+   "tn": 4,
+   "fp": 2,
+   "fn": 1,
+   "tp": 2
+  },
+  {
+   "race": "14_hungarian_grand_prix",
+   "set": "M2-",
+   "clf": "knn",
+   "tn": 6,
+   "fp": 0,
+   "fn": 0,
+   "tp": 3
+  },
+  {
+   "race": "14_hungarian_grand_prix",
+   "set": "M2-",
+   "clf": "lr",
+   "tn": 5,
+   "fp": 1,
+   "fn": 0,
+   "tp": 3
+  },
+  {
+   "race": "14_hungarian_grand_prix",
+   "set": "M2-",
+   "clf": "rf",
+   "tn": 6,
+   "fp": 0,
+   "fn": 1,
+   "tp": 2
+  },
+  {
+   "race": "14_hungarian_grand_prix",
+   "set": "M3",
+   "clf": "dt",
+   "tn": 6,
+   "fp": 0,
+   "fn": 0,
+   "tp": 3
+  },
+  {
+   "race": "14_hungarian_grand_prix",
+   "set": "M3",
+   "clf": "knn",
+   "tn": 6,
+   "fp": 0,
+   "fn": 1,
+   "tp": 2
+  },
+  {
+   "race": "14_hungarian_grand_prix",
+   "set": "M3",
+   "clf": "lr",
+   "tn": 6,
+   "fp": 0,
+   "fn": 1,
+   "tp": 2
+  },
+  {
+   "race": "14_hungarian_grand_prix",
+   "set": "M3",
+   "clf": "rf",
+   "tn": 6,
+   "fp": 0,
+   "fn": 1,
+   "tp": 2
+  },
+  {
+   "race": "15_dutch_grand_prix",
+   "set": "B1",
+   "clf": "dt",
+   "tn": 3,
+   "fp": 2,
+   "fn": 1,
+   "tp": 3
+  },
+  {
+   "race": "15_dutch_grand_prix",
+   "set": "B1",
+   "clf": "knn",
+   "tn": 3,
+   "fp": 2,
+   "fn": 3,
+   "tp": 1
+  },
+  {
+   "race": "15_dutch_grand_prix",
+   "set": "B1",
+   "clf": "lr",
+   "tn": 3,
+   "fp": 2,
+   "fn": 3,
+   "tp": 1
+  },
+  {
+   "race": "15_dutch_grand_prix",
+   "set": "B1",
+   "clf": "rf",
+   "tn": 3,
+   "fp": 2,
+   "fn": 3,
+   "tp": 1
+  },
+  {
+   "race": "15_dutch_grand_prix",
+   "set": "M1",
+   "clf": "dt",
+   "tn": 3,
+   "fp": 2,
+   "fn": 3,
+   "tp": 1
+  },
+  {
+   "race": "15_dutch_grand_prix",
+   "set": "M1",
+   "clf": "knn",
+   "tn": 3,
+   "fp": 2,
+   "fn": 3,
+   "tp": 1
+  },
+  {
+   "race": "15_dutch_grand_prix",
+   "set": "M1",
+   "clf": "lr",
+   "tn": 3,
+   "fp": 2,
+   "fn": 3,
+   "tp": 1
+  },
+  {
+   "race": "15_dutch_grand_prix",
+   "set": "M1",
+   "clf": "rf",
+   "tn": 3,
+   "fp": 2,
+   "fn": 4,
+   "tp": 0
+  },
+  {
+   "race": "15_dutch_grand_prix",
+   "set": "M2",
+   "clf": "dt",
+   "tn": 3,
+   "fp": 2,
+   "fn": 3,
+   "tp": 1
+  },
+  {
+   "race": "15_dutch_grand_prix",
+   "set": "M2",
+   "clf": "knn",
+   "tn": 4,
+   "fp": 1,
+   "fn": 3,
+   "tp": 1
+  },
+  {
+   "race": "15_dutch_grand_prix",
+   "set": "M2",
+   "clf": "lr",
+   "tn": 4,
+   "fp": 1,
+   "fn": 3,
+   "tp": 1
+  },
+  {
+   "race": "15_dutch_grand_prix",
+   "set": "M2",
+   "clf": "rf",
+   "tn": 3,
+   "fp": 2,
+   "fn": 3,
+   "tp": 1
+  },
+  {
+   "race": "15_dutch_grand_prix",
+   "set": "M2-",
+   "clf": "dt",
+   "tn": 3,
+   "fp": 2,
+   "fn": 3,
+   "tp": 1
+  },
+  {
+   "race": "15_dutch_grand_prix",
+   "set": "M2-",
+   "clf": "knn",
+   "tn": 3,
+   "fp": 2,
+   "fn": 3,
+   "tp": 1
+  },
+  {
+   "race": "15_dutch_grand_prix",
+   "set": "M2-",
+   "clf": "lr",
+   "tn": 4,
+   "fp": 1,
+   "fn": 3,
+   "tp": 1
+  },
+  {
+   "race": "15_dutch_grand_prix",
+   "set": "M2-",
+   "clf": "rf",
+   "tn": 3,
+   "fp": 2,
+   "fn": 3,
+   "tp": 1
+  },
+  {
+   "race": "15_dutch_grand_prix",
+   "set": "M3",
+   "clf": "dt",
+   "tn": 3,
+   "fp": 2,
+   "fn": 3,
+   "tp": 1
+  },
+  {
+   "race": "15_dutch_grand_prix",
+   "set": "M3",
+   "clf": "knn",
+   "tn": 4,
+   "fp": 1,
+   "fn": 3,
+   "tp": 1
+  },
+  {
+   "race": "15_dutch_grand_prix",
+   "set": "M3",
+   "clf": "lr",
+   "tn": 4,
+   "fp": 1,
+   "fn": 3,
+   "tp": 1
+  },
+  {
+   "race": "15_dutch_grand_prix",
+   "set": "M3",
+   "clf": "rf",
+   "tn": 3,
+   "fp": 2,
+   "fn": 3,
+   "tp": 1
+  },
+  {
+   "race": "16_italian_grand_prix",
+   "set": "B1",
+   "clf": "dt",
+   "tn": 2,
+   "fp": 2,
+   "fn": 1,
+   "tp": 3
+  },
+  {
+   "race": "16_italian_grand_prix",
+   "set": "B1",
+   "clf": "knn",
+   "tn": 2,
+   "fp": 2,
+   "fn": 1,
+   "tp": 3
+  },
+  {
+   "race": "16_italian_grand_prix",
+   "set": "B1",
+   "clf": "lr",
+   "tn": 2,
+   "fp": 2,
+   "fn": 1,
+   "tp": 3
+  },
+  {
+   "race": "16_italian_grand_prix",
+   "set": "B1",
+   "clf": "rf",
+   "tn": 2,
+   "fp": 2,
+   "fn": 1,
+   "tp": 3
+  },
+  {
+   "race": "16_italian_grand_prix",
+   "set": "M1",
+   "clf": "dt",
+   "tn": 2,
+   "fp": 2,
+   "fn": 0,
+   "tp": 4
+  },
+  {
+   "race": "16_italian_grand_prix",
+   "set": "M1",
+   "clf": "knn",
+   "tn": 2,
+   "fp": 2,
+   "fn": 1,
+   "tp": 3
+  },
+  {
+   "race": "16_italian_grand_prix",
+   "set": "M1",
+   "clf": "lr",
+   "tn": 2,
+   "fp": 2,
+   "fn": 1,
+   "tp": 3
+  },
+  {
+   "race": "16_italian_grand_prix",
+   "set": "M1",
+   "clf": "rf",
+   "tn": 3,
+   "fp": 1,
+   "fn": 1,
+   "tp": 3
+  },
+  {
+   "race": "16_italian_grand_prix",
+   "set": "M2",
+   "clf": "dt",
+   "tn": 2,
+   "fp": 2,
+   "fn": 0,
+   "tp": 4
+  },
+  {
+   "race": "16_italian_grand_prix",
+   "set": "M2",
+   "clf": "knn",
+   "tn": 4,
+   "fp": 0,
+   "fn": 0,
+   "tp": 4
+  },
+  {
+   "race": "16_italian_grand_prix",
+   "set": "M2",
+   "clf": "lr",
+   "tn": 2,
+   "fp": 2,
+   "fn": 1,
+   "tp": 3
+  },
+  {
+   "race": "16_italian_grand_prix",
+   "set": "M2",
+   "clf": "rf",
+   "tn": 3,
+   "fp": 1,
+   "fn": 0,
+   "tp": 4
+  },
+  {
+   "race": "16_italian_grand_prix",
+   "set": "M2-",
+   "clf": "dt",
+   "tn": 2,
+   "fp": 2,
+   "fn": 0,
+   "tp": 4
+  },
+  {
+   "race": "16_italian_grand_prix",
+   "set": "M2-",
+   "clf": "knn",
+   "tn": 4,
+   "fp": 0,
+   "fn": 0,
+   "tp": 4
+  },
+  {
+   "race": "16_italian_grand_prix",
+   "set": "M2-",
+   "clf": "lr",
+   "tn": 3,
+   "fp": 1,
+   "fn": 1,
+   "tp": 3
+  },
+  {
+   "race": "16_italian_grand_prix",
+   "set": "M2-",
+   "clf": "rf",
+   "tn": 3,
+   "fp": 1,
+   "fn": 0,
+   "tp": 4
+  },
+  {
+   "race": "16_italian_grand_prix",
+   "set": "M3",
+   "clf": "dt",
+   "tn": 3,
+   "fp": 1,
+   "fn": 0,
+   "tp": 4
+  },
+  {
+   "race": "16_italian_grand_prix",
+   "set": "M3",
+   "clf": "knn",
+   "tn": 3,
+   "fp": 1,
+   "fn": 0,
+   "tp": 4
+  },
+  {
+   "race": "16_italian_grand_prix",
+   "set": "M3",
+   "clf": "lr",
+   "tn": 3,
+   "fp": 1,
+   "fn": 0,
+   "tp": 4
+  },
+  {
+   "race": "16_italian_grand_prix",
+   "set": "M3",
+   "clf": "rf",
+   "tn": 3,
+   "fp": 1,
+   "fn": 0,
+   "tp": 4
+  },
+  {
+   "race": "17_azerbaijan_grand_prix",
+   "set": "B1",
+   "clf": "dt",
+   "tn": 4,
+   "fp": 1,
+   "fn": 2,
+   "tp": 2
+  },
+  {
+   "race": "17_azerbaijan_grand_prix",
+   "set": "B1",
+   "clf": "knn",
+   "tn": 4,
+   "fp": 1,
+   "fn": 2,
+   "tp": 2
+  },
+  {
+   "race": "17_azerbaijan_grand_prix",
+   "set": "B1",
+   "clf": "lr",
+   "tn": 4,
+   "fp": 1,
+   "fn": 2,
+   "tp": 2
+  },
+  {
+   "race": "17_azerbaijan_grand_prix",
+   "set": "B1",
+   "clf": "rf",
+   "tn": 4,
+   "fp": 1,
+   "fn": 2,
+   "tp": 2
+  },
+  {
+   "race": "17_azerbaijan_grand_prix",
+   "set": "M1",
+   "clf": "dt",
+   "tn": 4,
+   "fp": 1,
+   "fn": 1,
+   "tp": 3
+  },
+  {
+   "race": "17_azerbaijan_grand_prix",
+   "set": "M1",
+   "clf": "knn",
+   "tn": 4,
+   "fp": 1,
+   "fn": 2,
+   "tp": 2
+  },
+  {
+   "race": "17_azerbaijan_grand_prix",
+   "set": "M1",
+   "clf": "lr",
+   "tn": 4,
+   "fp": 1,
+   "fn": 2,
+   "tp": 2
+  },
+  {
+   "race": "17_azerbaijan_grand_prix",
+   "set": "M1",
+   "clf": "rf",
+   "tn": 4,
+   "fp": 1,
+   "fn": 2,
+   "tp": 2
+  },
+  {
+   "race": "17_azerbaijan_grand_prix",
+   "set": "M2",
+   "clf": "dt",
+   "tn": 3,
+   "fp": 2,
+   "fn": 0,
+   "tp": 4
+  },
+  {
+   "race": "17_azerbaijan_grand_prix",
+   "set": "M2",
+   "clf": "knn",
+   "tn": 4,
+   "fp": 1,
+   "fn": 1,
+   "tp": 3
+  },
+  {
+   "race": "17_azerbaijan_grand_prix",
+   "set": "M2",
+   "clf": "lr",
+   "tn": 4,
+   "fp": 1,
+   "fn": 2,
+   "tp": 2
+  },
+  {
+   "race": "17_azerbaijan_grand_prix",
+   "set": "M2",
+   "clf": "rf",
+   "tn": 4,
+   "fp": 1,
+   "fn": 1,
+   "tp": 3
+  },
+  {
+   "race": "17_azerbaijan_grand_prix",
+   "set": "M2-",
+   "clf": "dt",
+   "tn": 3,
+   "fp": 2,
+   "fn": 0,
+   "tp": 4
+  },
+  {
+   "race": "17_azerbaijan_grand_prix",
+   "set": "M2-",
+   "clf": "knn",
+   "tn": 4,
+   "fp": 1,
+   "fn": 3,
+   "tp": 1
+  },
+  {
+   "race": "17_azerbaijan_grand_prix",
+   "set": "M2-",
+   "clf": "lr",
+   "tn": 4,
+   "fp": 1,
+   "fn": 2,
+   "tp": 2
+  },
+  {
+   "race": "17_azerbaijan_grand_prix",
+   "set": "M2-",
+   "clf": "rf",
+   "tn": 4,
+   "fp": 1,
+   "fn": 1,
+   "tp": 3
+  },
+  {
+   "race": "17_azerbaijan_grand_prix",
+   "set": "M3",
+   "clf": "dt",
+   "tn": 4,
+   "fp": 1,
+   "fn": 2,
+   "tp": 2
+  },
+  {
+   "race": "17_azerbaijan_grand_prix",
+   "set": "M3",
+   "clf": "knn",
+   "tn": 4,
+   "fp": 1,
+   "fn": 1,
+   "tp": 3
+  },
+  {
+   "race": "17_azerbaijan_grand_prix",
+   "set": "M3",
+   "clf": "lr",
+   "tn": 4,
+   "fp": 1,
+   "fn": 1,
+   "tp": 3
+  },
+  {
+   "race": "17_azerbaijan_grand_prix",
+   "set": "M3",
+   "clf": "rf",
+   "tn": 4,
+   "fp": 1,
+   "fn": 1,
+   "tp": 3
+  },
+  {
+   "race": "18_singapore_grand_prix",
+   "set": "B1",
+   "clf": "dt",
+   "tn": 3,
+   "fp": 1,
+   "fn": 2,
+   "tp": 4
+  },
+  {
+   "race": "18_singapore_grand_prix",
+   "set": "B1",
+   "clf": "knn",
+   "tn": 3,
+   "fp": 1,
+   "fn": 2,
+   "tp": 4
+  },
+  {
+   "race": "18_singapore_grand_prix",
+   "set": "B1",
+   "clf": "lr",
+   "tn": 3,
+   "fp": 1,
+   "fn": 2,
+   "tp": 4
+  },
+  {
+   "race": "18_singapore_grand_prix",
+   "set": "B1",
+   "clf": "rf",
+   "tn": 3,
+   "fp": 1,
+   "fn": 2,
+   "tp": 4
+  },
+  {
+   "race": "18_singapore_grand_prix",
+   "set": "M1",
+   "clf": "dt",
+   "tn": 3,
+   "fp": 1,
+   "fn": 3,
+   "tp": 3
+  },
+  {
+   "race": "18_singapore_grand_prix",
+   "set": "M1",
+   "clf": "knn",
+   "tn": 3,
+   "fp": 1,
+   "fn": 2,
+   "tp": 4
+  },
+  {
+   "race": "18_singapore_grand_prix",
+   "set": "M1",
+   "clf": "lr",
+   "tn": 3,
+   "fp": 1,
+   "fn": 2,
+   "tp": 4
+  },
+  {
+   "race": "18_singapore_grand_prix",
+   "set": "M1",
+   "clf": "rf",
+   "tn": 3,
+   "fp": 1,
+   "fn": 3,
+   "tp": 3
+  },
+  {
+   "race": "18_singapore_grand_prix",
+   "set": "M2",
+   "clf": "dt",
+   "tn": 3,
+   "fp": 1,
+   "fn": 3,
+   "tp": 3
+  },
+  {
+   "race": "18_singapore_grand_prix",
+   "set": "M2",
+   "clf": "knn",
+   "tn": 3,
+   "fp": 1,
+   "fn": 1,
+   "tp": 5
+  },
+  {
+   "race": "18_singapore_grand_prix",
+   "set": "M2",
+   "clf": "lr",
+   "tn": 3,
+   "fp": 1,
+   "fn": 1,
+   "tp": 5
+  },
+  {
+   "race": "18_singapore_grand_prix",
+   "set": "M2",
+   "clf": "rf",
+   "tn": 3,
+   "fp": 1,
+   "fn": 1,
+   "tp": 5
+  },
+  {
+   "race": "18_singapore_grand_prix",
+   "set": "M2-",
+   "clf": "dt",
+   "tn": 3,
+   "fp": 1,
+   "fn": 3,
+   "tp": 3
+  },
+  {
+   "race": "18_singapore_grand_prix",
+   "set": "M2-",
+   "clf": "knn",
+   "tn": 3,
+   "fp": 1,
+   "fn": 1,
+   "tp": 5
+  },
+  {
+   "race": "18_singapore_grand_prix",
+   "set": "M2-",
+   "clf": "lr",
+   "tn": 3,
+   "fp": 1,
+   "fn": 1,
+   "tp": 5
+  },
+  {
+   "race": "18_singapore_grand_prix",
+   "set": "M2-",
+   "clf": "rf",
+   "tn": 3,
+   "fp": 1,
+   "fn": 1,
+   "tp": 5
+  },
+  {
+   "race": "18_singapore_grand_prix",
+   "set": "M3",
+   "clf": "dt",
+   "tn": 3,
+   "fp": 1,
+   "fn": 2,
+   "tp": 4
+  },
+  {
+   "race": "18_singapore_grand_prix",
+   "set": "M3",
+   "clf": "knn",
+   "tn": 3,
+   "fp": 1,
+   "fn": 1,
+   "tp": 5
+  },
+  {
+   "race": "18_singapore_grand_prix",
+   "set": "M3",
+   "clf": "lr",
+   "tn": 3,
+   "fp": 1,
+   "fn": 0,
+   "tp": 6
+  },
+  {
+   "race": "18_singapore_grand_prix",
+   "set": "M3",
+   "clf": "rf",
+   "tn": 3,
+   "fp": 1,
+   "fn": 2,
+   "tp": 4
+  },
+  {
+   "race": "19_united_states_grand_prix",
+   "set": "B1",
+   "clf": "dt",
+   "tn": 2,
+   "fp": 0,
+   "fn": 1,
+   "tp": 6
+  },
+  {
+   "race": "19_united_states_grand_prix",
+   "set": "B1",
+   "clf": "knn",
+   "tn": 2,
+   "fp": 0,
+   "fn": 1,
+   "tp": 6
+  },
+  {
+   "race": "19_united_states_grand_prix",
+   "set": "B1",
+   "clf": "lr",
+   "tn": 2,
+   "fp": 0,
+   "fn": 1,
+   "tp": 6
+  },
+  {
+   "race": "19_united_states_grand_prix",
+   "set": "B1",
+   "clf": "rf",
+   "tn": 2,
+   "fp": 0,
+   "fn": 1,
+   "tp": 6
+  },
+  {
+   "race": "19_united_states_grand_prix",
+   "set": "M1",
+   "clf": "dt",
+   "tn": 2,
+   "fp": 0,
+   "fn": 1,
+   "tp": 6
+  },
+  {
+   "race": "19_united_states_grand_prix",
+   "set": "M1",
+   "clf": "knn",
+   "tn": 2,
+   "fp": 0,
+   "fn": 2,
+   "tp": 5
+  },
+  {
+   "race": "19_united_states_grand_prix",
+   "set": "M1",
+   "clf": "lr",
+   "tn": 2,
+   "fp": 0,
+   "fn": 1,
+   "tp": 6
+  },
+  {
+   "race": "19_united_states_grand_prix",
+   "set": "M1",
+   "clf": "rf",
+   "tn": 2,
+   "fp": 0,
+   "fn": 1,
+   "tp": 6
+  },
+  {
+   "race": "19_united_states_grand_prix",
+   "set": "M2",
+   "clf": "dt",
+   "tn": 2,
+   "fp": 0,
+   "fn": 0,
+   "tp": 7
+  },
+  {
+   "race": "19_united_states_grand_prix",
+   "set": "M2",
+   "clf": "knn",
+   "tn": 2,
+   "fp": 0,
+   "fn": 2,
+   "tp": 5
+  },
+  {
+   "race": "19_united_states_grand_prix",
+   "set": "M2",
+   "clf": "lr",
+   "tn": 2,
+   "fp": 0,
+   "fn": 2,
+   "tp": 5
+  },
+  {
+   "race": "19_united_states_grand_prix",
+   "set": "M2",
+   "clf": "rf",
+   "tn": 2,
+   "fp": 0,
+   "fn": 1,
+   "tp": 6
+  },
+  {
+   "race": "19_united_states_grand_prix",
+   "set": "M2-",
+   "clf": "dt",
+   "tn": 2,
+   "fp": 0,
+   "fn": 0,
+   "tp": 7
+  },
+  {
+   "race": "19_united_states_grand_prix",
+   "set": "M2-",
+   "clf": "knn",
+   "tn": 2,
+   "fp": 0,
+   "fn": 2,
+   "tp": 5
+  },
+  {
+   "race": "19_united_states_grand_prix",
+   "set": "M2-",
+   "clf": "lr",
+   "tn": 2,
+   "fp": 0,
+   "fn": 0,
+   "tp": 7
+  },
+  {
+   "race": "19_united_states_grand_prix",
+   "set": "M2-",
+   "clf": "rf",
+   "tn": 2,
+   "fp": 0,
+   "fn": 1,
+   "tp": 6
+  },
+  {
+   "race": "19_united_states_grand_prix",
+   "set": "M3",
+   "clf": "dt",
+   "tn": 2,
+   "fp": 0,
+   "fn": 1,
+   "tp": 6
+  },
+  {
+   "race": "19_united_states_grand_prix",
+   "set": "M3",
+   "clf": "knn",
+   "tn": 2,
+   "fp": 0,
+   "fn": 1,
+   "tp": 6
+  },
+  {
+   "race": "19_united_states_grand_prix",
+   "set": "M3",
+   "clf": "lr",
+   "tn": 2,
+   "fp": 0,
+   "fn": 1,
+   "tp": 6
+  },
+  {
+   "race": "19_united_states_grand_prix",
+   "set": "M3",
+   "clf": "rf",
+   "tn": 2,
+   "fp": 0,
+   "fn": 1,
+   "tp": 6
+  },
+  {
+   "race": "20_mexico_city_grand_prix",
+   "set": "B1",
+   "clf": "dt",
+   "tn": 2,
+   "fp": 4,
+   "fn": 0,
+   "tp": 1
+  },
+  {
+   "race": "20_mexico_city_grand_prix",
+   "set": "B1",
+   "clf": "knn",
+   "tn": 2,
+   "fp": 4,
+   "fn": 0,
+   "tp": 1
+  },
+  {
+   "race": "20_mexico_city_grand_prix",
+   "set": "B1",
+   "clf": "lr",
+   "tn": 4,
+   "fp": 2,
+   "fn": 0,
+   "tp": 1
+  },
+  {
+   "race": "20_mexico_city_grand_prix",
+   "set": "B1",
+   "clf": "rf",
+   "tn": 3,
+   "fp": 3,
+   "fn": 0,
+   "tp": 1
+  },
+  {
+   "race": "20_mexico_city_grand_prix",
+   "set": "M1",
+   "clf": "dt",
+   "tn": 5,
+   "fp": 1,
+   "fn": 1,
+   "tp": 0
+  },
+  {
+   "race": "20_mexico_city_grand_prix",
+   "set": "M1",
+   "clf": "knn",
+   "tn": 4,
+   "fp": 2,
+   "fn": 0,
+   "tp": 1
+  },
+  {
+   "race": "20_mexico_city_grand_prix",
+   "set": "M1",
+   "clf": "lr",
+   "tn": 4,
+   "fp": 2,
+   "fn": 0,
+   "tp": 1
+  },
+  {
+   "race": "20_mexico_city_grand_prix",
+   "set": "M1",
+   "clf": "rf",
+   "tn": 4,
+   "fp": 2,
+   "fn": 0,
+   "tp": 1
+  },
+  {
+   "race": "20_mexico_city_grand_prix",
+   "set": "M2",
+   "clf": "dt",
+   "tn": 5,
+   "fp": 1,
+   "fn": 1,
+   "tp": 0
+  },
+  {
+   "race": "20_mexico_city_grand_prix",
+   "set": "M2",
+   "clf": "knn",
+   "tn": 4,
+   "fp": 2,
+   "fn": 0,
+   "tp": 1
+  },
+  {
+   "race": "20_mexico_city_grand_prix",
+   "set": "M2",
+   "clf": "lr",
+   "tn": 4,
+   "fp": 2,
+   "fn": 0,
+   "tp": 1
+  },
+  {
+   "race": "20_mexico_city_grand_prix",
+   "set": "M2",
+   "clf": "rf",
+   "tn": 5,
+   "fp": 1,
+   "fn": 0,
+   "tp": 1
+  },
+  {
+   "race": "20_mexico_city_grand_prix",
+   "set": "M2-",
+   "clf": "dt",
+   "tn": 5,
+   "fp": 1,
+   "fn": 1,
+   "tp": 0
+  },
+  {
+   "race": "20_mexico_city_grand_prix",
+   "set": "M2-",
+   "clf": "knn",
+   "tn": 3,
+   "fp": 3,
+   "fn": 0,
+   "tp": 1
+  },
+  {
+   "race": "20_mexico_city_grand_prix",
+   "set": "M2-",
+   "clf": "lr",
+   "tn": 4,
+   "fp": 2,
+   "fn": 0,
+   "tp": 1
+  },
+  {
+   "race": "20_mexico_city_grand_prix",
+   "set": "M2-",
+   "clf": "rf",
+   "tn": 5,
+   "fp": 1,
+   "fn": 0,
+   "tp": 1
+  },
+  {
+   "race": "20_mexico_city_grand_prix",
+   "set": "M3",
+   "clf": "dt",
+   "tn": 5,
+   "fp": 1,
+   "fn": 1,
+   "tp": 0
+  },
+  {
+   "race": "20_mexico_city_grand_prix",
+   "set": "M3",
+   "clf": "knn",
+   "tn": 4,
+   "fp": 2,
+   "fn": 0,
+   "tp": 1
+  },
+  {
+   "race": "20_mexico_city_grand_prix",
+   "set": "M3",
+   "clf": "lr",
+   "tn": 4,
+   "fp": 2,
+   "fn": 0,
+   "tp": 1
+  },
+  {
+   "race": "20_mexico_city_grand_prix",
+   "set": "M3",
+   "clf": "rf",
+   "tn": 5,
+   "fp": 1,
+   "fn": 0,
+   "tp": 1
+  },
+  {
+   "race": "21_s_o_paulo_grand_prix",
+   "set": "B1",
+   "clf": "dt",
+   "tn": 1,
+   "fp": 1,
+   "fn": 0,
+   "tp": 6
+  },
+  {
+   "race": "21_s_o_paulo_grand_prix",
+   "set": "B1",
+   "clf": "knn",
+   "tn": 1,
+   "fp": 1,
+   "fn": 1,
+   "tp": 5
+  },
+  {
+   "race": "21_s_o_paulo_grand_prix",
+   "set": "B1",
+   "clf": "lr",
+   "tn": 1,
+   "fp": 1,
+   "fn": 1,
+   "tp": 5
+  },
+  {
+   "race": "21_s_o_paulo_grand_prix",
+   "set": "B1",
+   "clf": "rf",
+   "tn": 1,
+   "fp": 1,
+   "fn": 1,
+   "tp": 5
+  },
+  {
+   "race": "21_s_o_paulo_grand_prix",
+   "set": "M1",
+   "clf": "dt",
+   "tn": 1,
+   "fp": 1,
+   "fn": 0,
+   "tp": 6
+  },
+  {
+   "race": "21_s_o_paulo_grand_prix",
+   "set": "M1",
+   "clf": "knn",
+   "tn": 2,
+   "fp": 0,
+   "fn": 0,
+   "tp": 6
+  },
+  {
+   "race": "21_s_o_paulo_grand_prix",
+   "set": "M1",
+   "clf": "lr",
+   "tn": 1,
+   "fp": 1,
+   "fn": 1,
+   "tp": 5
+  },
+  {
+   "race": "21_s_o_paulo_grand_prix",
+   "set": "M1",
+   "clf": "rf",
+   "tn": 2,
+   "fp": 0,
+   "fn": 1,
+   "tp": 5
+  },
+  {
+   "race": "21_s_o_paulo_grand_prix",
+   "set": "M2",
+   "clf": "dt",
+   "tn": 1,
+   "fp": 1,
+   "fn": 0,
+   "tp": 6
+  },
+  {
+   "race": "21_s_o_paulo_grand_prix",
+   "set": "M2",
+   "clf": "knn",
+   "tn": 2,
+   "fp": 0,
+   "fn": 2,
+   "tp": 4
+  },
+  {
+   "race": "21_s_o_paulo_grand_prix",
+   "set": "M2",
+   "clf": "lr",
+   "tn": 1,
+   "fp": 1,
+   "fn": 0,
+   "tp": 6
+  },
+  {
+   "race": "21_s_o_paulo_grand_prix",
+   "set": "M2",
+   "clf": "rf",
+   "tn": 2,
+   "fp": 0,
+   "fn": 0,
+   "tp": 6
+  },
+  {
+   "race": "21_s_o_paulo_grand_prix",
+   "set": "M2-",
+   "clf": "dt",
+   "tn": 1,
+   "fp": 1,
+   "fn": 0,
+   "tp": 6
+  },
+  {
+   "race": "21_s_o_paulo_grand_prix",
+   "set": "M2-",
+   "clf": "knn",
+   "tn": 2,
+   "fp": 0,
+   "fn": 2,
+   "tp": 4
+  },
+  {
+   "race": "21_s_o_paulo_grand_prix",
+   "set": "M2-",
+   "clf": "lr",
+   "tn": 2,
+   "fp": 0,
+   "fn": 0,
+   "tp": 6
+  },
+  {
+   "race": "21_s_o_paulo_grand_prix",
+   "set": "M2-",
+   "clf": "rf",
+   "tn": 2,
+   "fp": 0,
+   "fn": 0,
+   "tp": 6
+  },
+  {
+   "race": "21_s_o_paulo_grand_prix",
+   "set": "M3",
+   "clf": "dt",
+   "tn": 2,
+   "fp": 0,
+   "fn": 2,
+   "tp": 4
+  },
+  {
+   "race": "21_s_o_paulo_grand_prix",
+   "set": "M3",
+   "clf": "knn",
+   "tn": 2,
+   "fp": 0,
+   "fn": 2,
+   "tp": 4
+  },
+  {
+   "race": "21_s_o_paulo_grand_prix",
+   "set": "M3",
+   "clf": "lr",
+   "tn": 2,
+   "fp": 0,
+   "fn": 2,
+   "tp": 4
+  },
+  {
+   "race": "21_s_o_paulo_grand_prix",
+   "set": "M3",
+   "clf": "rf",
+   "tn": 2,
+   "fp": 0,
+   "fn": 1,
+   "tp": 5
+  },
+  {
+   "race": "22_las_vegas_grand_prix",
+   "set": "B1",
+   "clf": "dt",
+   "tn": 2,
+   "fp": 1,
+   "fn": 0,
+   "tp": 3
+  },
+  {
+   "race": "22_las_vegas_grand_prix",
+   "set": "B1",
+   "clf": "knn",
+   "tn": 3,
+   "fp": 0,
+   "fn": 1,
+   "tp": 2
+  },
+  {
+   "race": "22_las_vegas_grand_prix",
+   "set": "B1",
+   "clf": "lr",
+   "tn": 3,
+   "fp": 0,
+   "fn": 1,
+   "tp": 2
+  },
+  {
+   "race": "22_las_vegas_grand_prix",
+   "set": "B1",
+   "clf": "rf",
+   "tn": 3,
+   "fp": 0,
+   "fn": 1,
+   "tp": 2
+  },
+  {
+   "race": "22_las_vegas_grand_prix",
+   "set": "M1",
+   "clf": "dt",
+   "tn": 3,
+   "fp": 0,
+   "fn": 1,
+   "tp": 2
+  },
+  {
+   "race": "22_las_vegas_grand_prix",
+   "set": "M1",
+   "clf": "knn",
+   "tn": 2,
+   "fp": 1,
+   "fn": 1,
+   "tp": 2
+  },
+  {
+   "race": "22_las_vegas_grand_prix",
+   "set": "M1",
+   "clf": "lr",
+   "tn": 3,
+   "fp": 0,
+   "fn": 1,
+   "tp": 2
+  },
+  {
+   "race": "22_las_vegas_grand_prix",
+   "set": "M1",
+   "clf": "rf",
+   "tn": 3,
+   "fp": 0,
+   "fn": 1,
+   "tp": 2
+  },
+  {
+   "race": "22_las_vegas_grand_prix",
+   "set": "M2",
+   "clf": "dt",
+   "tn": 2,
+   "fp": 1,
+   "fn": 0,
+   "tp": 3
+  },
+  {
+   "race": "22_las_vegas_grand_prix",
+   "set": "M2",
+   "clf": "knn",
+   "tn": 2,
+   "fp": 1,
+   "fn": 1,
+   "tp": 2
+  },
+  {
+   "race": "22_las_vegas_grand_prix",
+   "set": "M2",
+   "clf": "lr",
+   "tn": 2,
+   "fp": 1,
+   "fn": 0,
+   "tp": 3
+  },
+  {
+   "race": "22_las_vegas_grand_prix",
+   "set": "M2",
+   "clf": "rf",
+   "tn": 2,
+   "fp": 1,
+   "fn": 1,
+   "tp": 2
+  },
+  {
+   "race": "22_las_vegas_grand_prix",
+   "set": "M2-",
+   "clf": "dt",
+   "tn": 2,
+   "fp": 1,
+   "fn": 0,
+   "tp": 3
+  },
+  {
+   "race": "22_las_vegas_grand_prix",
+   "set": "M2-",
+   "clf": "knn",
+   "tn": 2,
+   "fp": 1,
+   "fn": 1,
+   "tp": 2
+  },
+  {
+   "race": "22_las_vegas_grand_prix",
+   "set": "M2-",
+   "clf": "lr",
+   "tn": 3,
+   "fp": 0,
+   "fn": 0,
+   "tp": 3
+  },
+  {
+   "race": "22_las_vegas_grand_prix",
+   "set": "M2-",
+   "clf": "rf",
+   "tn": 2,
+   "fp": 1,
+   "fn": 1,
+   "tp": 2
+  },
+  {
+   "race": "22_las_vegas_grand_prix",
+   "set": "M3",
+   "clf": "dt",
+   "tn": 2,
+   "fp": 1,
+   "fn": 0,
+   "tp": 3
+  },
+  {
+   "race": "22_las_vegas_grand_prix",
+   "set": "M3",
+   "clf": "knn",
+   "tn": 2,
+   "fp": 1,
+   "fn": 1,
+   "tp": 2
+  },
+  {
+   "race": "22_las_vegas_grand_prix",
+   "set": "M3",
+   "clf": "lr",
+   "tn": 2,
+   "fp": 1,
+   "fn": 0,
+   "tp": 3
+  },
+  {
+   "race": "22_las_vegas_grand_prix",
+   "set": "M3",
+   "clf": "rf",
+   "tn": 2,
+   "fp": 1,
+   "fn": 0,
+   "tp": 3
+  },
+  {
+   "race": "23_qatar_grand_prix",
+   "set": "B1",
+   "clf": "dt",
+   "tn": 2,
+   "fp": 4,
+   "fn": 0,
+   "tp": 2
+  },
+  {
+   "race": "23_qatar_grand_prix",
+   "set": "B1",
+   "clf": "knn",
+   "tn": 3,
+   "fp": 3,
+   "fn": 0,
+   "tp": 2
+  },
+  {
+   "race": "23_qatar_grand_prix",
+   "set": "B1",
+   "clf": "lr",
+   "tn": 3,
+   "fp": 3,
+   "fn": 0,
+   "tp": 2
+  },
+  {
+   "race": "23_qatar_grand_prix",
+   "set": "B1",
+   "clf": "rf",
+   "tn": 3,
+   "fp": 3,
+   "fn": 0,
+   "tp": 2
+  },
+  {
+   "race": "23_qatar_grand_prix",
+   "set": "M1",
+   "clf": "dt",
+   "tn": 3,
+   "fp": 3,
+   "fn": 0,
+   "tp": 2
+  },
+  {
+   "race": "23_qatar_grand_prix",
+   "set": "M1",
+   "clf": "knn",
+   "tn": 3,
+   "fp": 3,
+   "fn": 0,
+   "tp": 2
+  },
+  {
+   "race": "23_qatar_grand_prix",
+   "set": "M1",
+   "clf": "lr",
+   "tn": 3,
+   "fp": 3,
+   "fn": 0,
+   "tp": 2
+  },
+  {
+   "race": "23_qatar_grand_prix",
+   "set": "M1",
+   "clf": "rf",
+   "tn": 3,
+   "fp": 3,
+   "fn": 0,
+   "tp": 2
+  },
+  {
+   "race": "23_qatar_grand_prix",
+   "set": "M2",
+   "clf": "dt",
+   "tn": 4,
+   "fp": 2,
+   "fn": 0,
+   "tp": 2
+  },
+  {
+   "race": "23_qatar_grand_prix",
+   "set": "M2",
+   "clf": "knn",
+   "tn": 4,
+   "fp": 2,
+   "fn": 0,
+   "tp": 2
+  },
+  {
+   "race": "23_qatar_grand_prix",
+   "set": "M2",
+   "clf": "lr",
+   "tn": 4,
+   "fp": 2,
+   "fn": 0,
+   "tp": 2
+  },
+  {
+   "race": "23_qatar_grand_prix",
+   "set": "M2",
+   "clf": "rf",
+   "tn": 3,
+   "fp": 3,
+   "fn": 0,
+   "tp": 2
+  },
+  {
+   "race": "23_qatar_grand_prix",
+   "set": "M2-",
+   "clf": "dt",
+   "tn": 4,
+   "fp": 2,
+   "fn": 0,
+   "tp": 2
+  },
+  {
+   "race": "23_qatar_grand_prix",
+   "set": "M2-",
+   "clf": "knn",
+   "tn": 4,
+   "fp": 2,
+   "fn": 0,
+   "tp": 2
+  },
+  {
+   "race": "23_qatar_grand_prix",
+   "set": "M2-",
+   "clf": "lr",
+   "tn": 3,
+   "fp": 3,
+   "fn": 0,
+   "tp": 2
+  },
+  {
+   "race": "23_qatar_grand_prix",
+   "set": "M2-",
+   "clf": "rf",
+   "tn": 3,
+   "fp": 3,
+   "fn": 0,
+   "tp": 2
+  },
+  {
+   "race": "23_qatar_grand_prix",
+   "set": "M3",
+   "clf": "dt",
+   "tn": 3,
+   "fp": 3,
+   "fn": 0,
+   "tp": 2
+  },
+  {
+   "race": "23_qatar_grand_prix",
+   "set": "M3",
+   "clf": "knn",
+   "tn": 4,
+   "fp": 2,
+   "fn": 0,
+   "tp": 2
+  },
+  {
+   "race": "23_qatar_grand_prix",
+   "set": "M3",
+   "clf": "lr",
+   "tn": 4,
+   "fp": 2,
+   "fn": 0,
+   "tp": 2
+  },
+  {
+   "race": "23_qatar_grand_prix",
+   "set": "M3",
+   "clf": "rf",
+   "tn": 4,
+   "fp": 2,
+   "fn": 0,
+   "tp": 2
+  },
+  {
+   "race": "24_abu_dhabi_grand_prix",
+   "set": "B1",
+   "clf": "dt",
+   "tn": 4,
+   "fp": 1,
+   "fn": 1,
+   "tp": 4
+  },
+  {
+   "race": "24_abu_dhabi_grand_prix",
+   "set": "B1",
+   "clf": "knn",
+   "tn": 4,
+   "fp": 1,
+   "fn": 1,
+   "tp": 4
+  },
+  {
+   "race": "24_abu_dhabi_grand_prix",
+   "set": "B1",
+   "clf": "lr",
+   "tn": 4,
+   "fp": 1,
+   "fn": 1,
+   "tp": 4
+  },
+  {
+   "race": "24_abu_dhabi_grand_prix",
+   "set": "B1",
+   "clf": "rf",
+   "tn": 4,
+   "fp": 1,
+   "fn": 1,
+   "tp": 4
+  },
+  {
+   "race": "24_abu_dhabi_grand_prix",
+   "set": "M1",
+   "clf": "dt",
+   "tn": 4,
+   "fp": 1,
+   "fn": 1,
+   "tp": 4
+  },
+  {
+   "race": "24_abu_dhabi_grand_prix",
+   "set": "M1",
+   "clf": "knn",
+   "tn": 4,
+   "fp": 1,
+   "fn": 1,
+   "tp": 4
+  },
+  {
+   "race": "24_abu_dhabi_grand_prix",
+   "set": "M1",
+   "clf": "lr",
+   "tn": 4,
+   "fp": 1,
+   "fn": 1,
+   "tp": 4
+  },
+  {
+   "race": "24_abu_dhabi_grand_prix",
+   "set": "M1",
+   "clf": "rf",
+   "tn": 4,
+   "fp": 1,
+   "fn": 1,
+   "tp": 4
+  },
+  {
+   "race": "24_abu_dhabi_grand_prix",
+   "set": "M2",
+   "clf": "dt",
+   "tn": 4,
+   "fp": 1,
+   "fn": 1,
+   "tp": 4
+  },
+  {
+   "race": "24_abu_dhabi_grand_prix",
+   "set": "M2",
+   "clf": "knn",
+   "tn": 5,
+   "fp": 0,
+   "fn": 2,
+   "tp": 3
+  },
+  {
+   "race": "24_abu_dhabi_grand_prix",
+   "set": "M2",
+   "clf": "lr",
+   "tn": 5,
+   "fp": 0,
+   "fn": 1,
+   "tp": 4
+  },
+  {
+   "race": "24_abu_dhabi_grand_prix",
+   "set": "M2",
+   "clf": "rf",
+   "tn": 4,
+   "fp": 1,
+   "fn": 2,
+   "tp": 3
+  },
+  {
+   "race": "24_abu_dhabi_grand_prix",
+   "set": "M2-",
+   "clf": "dt",
+   "tn": 4,
+   "fp": 1,
+   "fn": 1,
+   "tp": 4
+  },
+  {
+   "race": "24_abu_dhabi_grand_prix",
+   "set": "M2-",
+   "clf": "knn",
+   "tn": 5,
+   "fp": 0,
+   "fn": 2,
+   "tp": 3
+  },
+  {
+   "race": "24_abu_dhabi_grand_prix",
+   "set": "M2-",
+   "clf": "lr",
+   "tn": 5,
+   "fp": 0,
+   "fn": 2,
+   "tp": 3
+  },
+  {
+   "race": "24_abu_dhabi_grand_prix",
+   "set": "M2-",
+   "clf": "rf",
+   "tn": 4,
+   "fp": 1,
+   "fn": 2,
+   "tp": 3
+  },
+  {
+   "race": "24_abu_dhabi_grand_prix",
+   "set": "M3",
+   "clf": "dt",
+   "tn": 3,
+   "fp": 2,
+   "fn": 2,
+   "tp": 3
+  },
+  {
+   "race": "24_abu_dhabi_grand_prix",
+   "set": "M3",
+   "clf": "knn",
+   "tn": 4,
+   "fp": 1,
+   "fn": 2,
+   "tp": 3
+  },
+  {
+   "race": "24_abu_dhabi_grand_prix",
+   "set": "M3",
+   "clf": "lr",
+   "tn": 3,
+   "fp": 2,
+   "fn": 2,
+   "tp": 3
+  },
+  {
+   "race": "24_abu_dhabi_grand_prix",
+   "set": "M3",
+   "clf": "rf",
+   "tn": 2,
+   "fp": 3,
+   "fn": 2,
+   "tp": 3
+  }
+ ],
+ "power": {
+  "lr": {
+   "observed_mean": 0.00011291976519874272,
+   "observed_median": -0.009126556944654161,
+   "n_observed": 24,
+   "curve": [
+    {
+     "n_races": 24,
+     "power": 0.074
+    },
+    {
+     "n_races": 36,
+     "power": 0.0825
+    },
+    {
+     "n_races": 48,
+     "power": 0.111
+    },
+    {
+     "n_races": 72,
+     "power": 0.1345
+    },
+    {
+     "n_races": 96,
+     "power": 0.1575
+    },
+    {
+     "n_races": 120,
+     "power": 0.1875
+    },
+    {
+     "n_races": 168,
+     "power": 0.2545
+    },
+    {
+     "n_races": 240,
+     "power": 0.3215
+    }
+   ],
+   "races_for_80": null,
+   "seasons_for_80": null,
+   "races_for_80_bracket": null
+  },
+  "rf": {
+   "observed_mean": -0.011342480701810959,
+   "observed_median": -0.010151100968277893,
+   "n_observed": 24,
+   "curve": [
+    {
+     "n_races": 24,
+     "power": 0.223
+    },
+    {
+     "n_races": 36,
+     "power": 0.3055
+    },
+    {
+     "n_races": 48,
+     "power": 0.4035
+    },
+    {
+     "n_races": 72,
+     "power": 0.5305
+    },
+    {
+     "n_races": 96,
+     "power": 0.682
+    },
+    {
+     "n_races": 120,
+     "power": 0.767
+    },
+    {
+     "n_races": 168,
+     "power": 0.874
+    },
+    {
+     "n_races": 240,
+     "power": 0.954
+    }
+   ],
+   "races_for_80": 135,
+   "seasons_for_80": 5.6,
+   "races_for_80_bracket": [
+    120,
+    168
+   ]
+  }
+ },
+ "ablation": [
+  {
+   "clf": "lr",
+   "variant": "M2",
+   "brier": 0.17551309601301335,
+   "diff_vs_m2": 0.0,
+   "wilcoxon_p": NaN
+  },
+  {
+   "clf": "lr",
+   "variant": "M2 − F1",
+   "brier": 0.2220448027661367,
+   "diff_vs_m2": 0.04653170675312338,
+   "wilcoxon_p": 0.0039006471633911133,
+   "wilcoxon_p_holm": 0.03510582447052002
+  },
+  {
+   "clf": "lr",
+   "variant": "M2 − F2",
+   "brier": 0.17214942606425834,
+   "diff_vs_m2": -0.0033636699487549766,
+   "wilcoxon_p": 0.2522493600845337,
+   "wilcoxon_p_holm": 1.0
+  },
+  {
+   "clf": "lr",
+   "variant": "M2 − F3",
+   "brier": 0.17537950390159587,
+   "diff_vs_m2": -0.00013359211141744336,
+   "wilcoxon_p": 0.6634435653686523,
+   "wilcoxon_p_holm": 1.0
+  },
+  {
+   "clf": "lr",
+   "variant": "M2 − F4",
+   "brier": 0.17420447263603642,
+   "diff_vs_m2": -0.0013086233769769105,
+   "wilcoxon_p": 0.9888126850128174,
+   "wilcoxon_p_holm": 1.0
+  },
+  {
+   "clf": "lr",
+   "variant": "M2 − F5",
+   "brier": 0.17366948888683656,
+   "diff_vs_m2": -0.001843607126176751,
+   "wilcoxon_p": 0.1779801845550537,
+   "wilcoxon_p_holm": 1.0
+  },
+  {
+   "clf": "lr",
+   "variant": "M2 − F6",
+   "brier": 0.17375452170179048,
+   "diff_vs_m2": -0.0017585743112228476,
+   "wilcoxon_p": 0.40611207485198975,
+   "wilcoxon_p_holm": 1.0
+  },
+  {
+   "clf": "lr",
+   "variant": "M2 − F7",
+   "brier": 0.17878150490477374,
+   "diff_vs_m2": 0.003268408891760423,
+   "wilcoxon_p": 0.05642664432525635,
+   "wilcoxon_p_holm": 0.4514131546020508
+  },
+  {
+   "clf": "lr",
+   "variant": "M2 − F8",
+   "brier": 0.18042410430522574,
+   "diff_vs_m2": 0.0049110082922124215,
+   "wilcoxon_p": 0.30289924144744873,
+   "wilcoxon_p_holm": 1.0
+  },
+  {
+   "clf": "lr",
+   "variant": "M2 − F9",
+   "brier": 0.17665643362457684,
+   "diff_vs_m2": 0.0011433376115635129,
+   "wilcoxon_p": 0.9888126850128174,
+   "wilcoxon_p_holm": 1.0
+  },
+  {
+   "clf": "lr",
+   "variant": "M2 − F10",
+   "brier": 0.17263551922608888,
+   "diff_vs_m2": -0.002877576786924458,
+   "wilcoxon_p": 0.00017547607421875,
+   "wilcoxon_p_holm": 0.0017547607421875
+  },
+  {
+   "clf": "rf",
+   "variant": "M2",
+   "brier": 0.16572059936909508,
+   "diff_vs_m2": 0.0,
+   "wilcoxon_p": NaN
+  },
+  {
+   "clf": "rf",
+   "variant": "M2 − F1",
+   "brier": 0.1766662484504212,
+   "diff_vs_m2": 0.010945649081326128,
+   "wilcoxon_p": 0.016406655311584473,
+   "wilcoxon_p_holm": 0.14765989780426025
+  },
+  {
+   "clf": "rf",
+   "variant": "M2 − F2",
+   "brier": 0.16509086111716925,
+   "diff_vs_m2": -0.0006297382519258153,
+   "wilcoxon_p": 0.5838061571121216,
+   "wilcoxon_p_holm": 1.0
+  },
+  {
+   "clf": "rf",
+   "variant": "M2 − F3",
+   "brier": 0.1635457390236529,
+   "diff_vs_m2": -0.002174860345442179,
+   "wilcoxon_p": 0.6033114194869995,
+   "wilcoxon_p_holm": 1.0
+  },
+  {
+   "clf": "rf",
+   "variant": "M2 − F4",
+   "brier": 0.16654770442497535,
+   "diff_vs_m2": 0.0008271050558802765,
+   "wilcoxon_p": 0.704756498336792,
+   "wilcoxon_p_holm": 1.0
+  },
+  {
+   "clf": "rf",
+   "variant": "M2 − F5",
+   "brier": 0.16792074805775034,
+   "diff_vs_m2": 0.0022001486886552533,
+   "wilcoxon_p": 0.6431422233581543,
+   "wilcoxon_p_holm": 1.0
+  },
+  {
+   "clf": "rf",
+   "variant": "M2 − F6",
+   "brier": 0.16845711657380832,
+   "diff_vs_m2": 0.0027365172047132645,
+   "wilcoxon_p": 0.6431422233581543,
+   "wilcoxon_p_holm": 1.0
+  },
+  {
+   "clf": "rf",
+   "variant": "M2 − F7",
+   "brier": 0.16733518210525064,
+   "diff_vs_m2": 0.0016145827361555476,
+   "wilcoxon_p": 0.6431422233581543,
+   "wilcoxon_p_holm": 1.0
+  },
+  {
+   "clf": "rf",
+   "variant": "M2 − F8",
+   "brier": 0.1693573579491425,
+   "diff_vs_m2": 0.003636758580047401,
+   "wilcoxon_p": 0.49079859256744385,
+   "wilcoxon_p_holm": 1.0
+  },
+  {
+   "clf": "rf",
+   "variant": "M2 − F9",
+   "brier": 0.17784286858054502,
+   "diff_vs_m2": 0.012122269211449946,
+   "wilcoxon_p": 0.012604832649230957,
+   "wilcoxon_p_holm": 0.12604832649230957
+  },
+  {
+   "clf": "rf",
+   "variant": "M2 − F10",
+   "brier": 0.16762362114875104,
+   "diff_vs_m2": 0.0019030217796559663,
+   "wilcoxon_p": 0.6033114194869995,
+   "wilcoxon_p_holm": 1.0
+  }
+ ],
+ "exclusion_reasons": {
+  "available": true,
+  "n_excluded": 31,
+  "by_reason": {
+   "yarışı tamamlamadı": 28,
+   "diskalifiye": 6
+  },
+  "by_status": {
+   "Retired": 28,
+   "Disqualified": 6
+  },
+  "rows": [
+   {
+    "race": "01_australian_grand_prix",
+    "team": "Aston Martin",
+    "driver": "ALO",
+    "status": "Retired",
+    "classified_position": "R",
+    "gerekce": "yarışı tamamlamadı"
+   },
+   {
+    "race": "01_australian_grand_prix",
+    "team": "Kick Sauber",
+    "driver": "BOR",
+    "status": "Retired",
+    "classified_position": "R",
+    "gerekce": "yarışı tamamlamadı"
+   },
+   {
+    "race": "01_australian_grand_prix",
+    "team": "Red Bull Racing",
+    "driver": "LAW",
+    "status": "Retired",
+    "classified_position": "R",
+    "gerekce": "yarışı tamamlamadı"
+   },
+   {
+    "race": "02_chinese_grand_prix",
+    "team": "Alpine",
+    "driver": "GAS",
+    "status": "Disqualified",
+    "classified_position": "D",
+    "gerekce": "diskalifiye"
+   },
+   {
+    "race": "02_chinese_grand_prix",
+    "team": "Aston Martin",
+    "driver": "ALO",
+    "status": "Retired",
+    "classified_position": "R",
+    "gerekce": "yarışı tamamlamadı"
+   },
+   {
+    "race": "02_chinese_grand_prix",
+    "team": "Ferrari",
+    "driver": "HAM",
+    "status": "Disqualified",
+    "classified_position": "D",
+    "gerekce": "diskalifiye"
+   },
+   {
+    "race": "02_chinese_grand_prix",
+    "team": "Ferrari",
+    "driver": "LEC",
+    "status": "Disqualified",
+    "classified_position": "D",
+    "gerekce": "diskalifiye"
+   },
+   {
+    "race": "04_bahrain_grand_prix",
+    "team": "Kick Sauber",
+    "driver": "HUL",
+    "status": "Disqualified",
+    "classified_position": "D",
+    "gerekce": "diskalifiye"
+   },
+   {
+    "race": "04_bahrain_grand_prix",
+    "team": "Williams",
+    "driver": "SAI",
+    "status": "Retired",
+    "classified_position": "R",
+    "gerekce": "yarışı tamamlamadı"
+   },
+   {
+    "race": "06_miami_grand_prix",
+    "team": "Haas F1 Team",
+    "driver": "BEA",
+    "status": "Retired",
+    "classified_position": "R",
+    "gerekce": "yarışı tamamlamadı"
+   },
+   {
+    "race": "06_miami_grand_prix",
+    "team": "Kick Sauber",
+    "driver": "BOR",
+    "status": "Retired",
+    "classified_position": "R",
+    "gerekce": "yarışı tamamlamadı"
+   },
+   {
+    "race": "06_miami_grand_prix",
+    "team": "Racing Bulls",
+    "driver": "LAW",
+    "status": "Retired",
+    "classified_position": "R",
+    "gerekce": "yarışı tamamlamadı"
+   },
+   {
+    "race": "07_emilia_romagna_grand_prix",
+    "team": "Haas F1 Team",
+    "driver": "OCO",
+    "status": "Retired",
+    "classified_position": "R",
+    "gerekce": "yarışı tamamlamadı"
+   },
+   {
+    "race": "07_emilia_romagna_grand_prix",
+    "team": "Mercedes",
+    "driver": "ANT",
+    "status": "Retired",
+    "classified_position": "R",
+    "gerekce": "yarışı tamamlamadı"
+   },
+   {
+    "race": "08_monaco_grand_prix",
+    "team": "Alpine",
+    "driver": "GAS",
+    "status": "Retired",
+    "classified_position": "R",
+    "gerekce": "yarışı tamamlamadı"
+   },
+   {
+    "race": "08_monaco_grand_prix",
+    "team": "Aston Martin",
+    "driver": "ALO",
+    "status": "Retired",
+    "classified_position": "R",
+    "gerekce": "yarışı tamamlamadı"
+   },
+   {
+    "race": "09_spanish_grand_prix",
+    "team": "Mercedes",
+    "driver": "ANT",
+    "status": "Retired",
+    "classified_position": "R",
+    "gerekce": "yarışı tamamlamadı"
+   },
+   {
+    "race": "09_spanish_grand_prix",
+    "team": "Williams",
+    "driver": "ALB",
+    "status": "Retired",
+    "classified_position": "R",
+    "gerekce": "yarışı tamamlamadı"
+   },
+   {
+    "race": "10_canadian_grand_prix",
+    "team": "Racing Bulls",
+    "driver": "LAW",
+    "status": "Retired",
+    "classified_position": "R",
+    "gerekce": "yarışı tamamlamadı"
+   },
+   {
+    "race": "10_canadian_grand_prix",
+    "team": "Williams",
+    "driver": "ALB",
+    "status": "Retired",
+    "classified_position": "R",
+    "gerekce": "yarışı tamamlamadı"
+   },
+   {
+    "race": "12_british_grand_prix",
+    "team": "Mercedes",
+    "driver": "ANT",
+    "status": "Retired",
+    "classified_position": "R",
+    "gerekce": "yarışı tamamlamadı"
+   },
+   {
+    "race": "14_hungarian_grand_prix",
+    "team": "Haas F1 Team",
+    "driver": "BEA",
+    "status": "Retired",
+    "classified_position": "R",
+    "gerekce": "yarışı tamamlamadı"
+   },
+   {
+    "race": "15_dutch_grand_prix",
+    "team": "Ferrari",
+    "driver": "LEC",
+    "status": "Retired",
+    "classified_position": "R",
+    "gerekce": "yarışı tamamlamadı"
+   },
+   {
+    "race": "15_dutch_grand_prix",
+    "team": "Ferrari",
+    "driver": "HAM",
+    "status": "Retired",
+    "classified_position": "R",
+    "gerekce": "yarışı tamamlamadı"
+   },
+   {
+    "race": "16_italian_grand_prix",
+    "team": "Aston Martin",
+    "driver": "ALO",
+    "status": "Retired",
+    "classified_position": "R",
+    "gerekce": "yarışı tamamlamadı"
+   },
+   {
+    "race": "19_united_states_grand_prix",
+    "team": "Williams",
+    "driver": "SAI",
+    "status": "Retired",
+    "classified_position": "R",
+    "gerekce": "yarışı tamamlamadı"
+   },
+   {
+    "race": "20_mexico_city_grand_prix",
+    "team": "Aston Martin",
+    "driver": "ALO",
+    "status": "Retired",
+    "classified_position": "R",
+    "gerekce": "yarışı tamamlamadı"
+   },
+   {
+    "race": "20_mexico_city_grand_prix",
+    "team": "Kick Sauber",
+    "driver": "HUL",
+    "status": "Retired",
+    "classified_position": "R",
+    "gerekce": "yarışı tamamlamadı"
+   },
+   {
+    "race": "20_mexico_city_grand_prix",
+    "team": "Racing Bulls",
+    "driver": "LAW",
+    "status": "Retired",
+    "classified_position": "R",
+    "gerekce": "yarışı tamamlamadı"
+   },
+   {
+    "race": "22_las_vegas_grand_prix",
+    "team": "McLaren",
+    "driver": "PIA",
+    "status": "Disqualified",
+    "classified_position": "D",
+    "gerekce": "diskalifiye"
+   },
+   {
+    "race": "22_las_vegas_grand_prix",
+    "team": "McLaren",
+    "driver": "NOR",
+    "status": "Disqualified",
+    "classified_position": "D",
+    "gerekce": "diskalifiye"
+   },
+   {
+    "race": "22_las_vegas_grand_prix",
+    "team": "Williams",
+    "driver": "ALB",
+    "status": "Retired",
+    "classified_position": "R",
+    "gerekce": "yarışı tamamlamadı"
+   },
+   {
+    "race": "23_qatar_grand_prix",
+    "team": "Haas F1 Team",
+    "driver": "BEA",
+    "status": "Retired",
+    "classified_position": "R",
+    "gerekce": "yarışı tamamlamadı"
+   },
+   {
+    "race": "23_qatar_grand_prix",
+    "team": "Kick Sauber",
+    "driver": "HUL",
+    "status": "Retired",
+    "classified_position": "R",
+    "gerekce": "yarışı tamamlamadı"
+   }
+  ]
+ },
+ "high_correlation": [
+  {
+   "a": "F1",
+   "b": "F2",
+   "rho": 0.9098
+  }
+ ],
+ "runtime_s": 1030.9
+}

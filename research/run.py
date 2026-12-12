@@ -85,12 +85,18 @@ def main():
     ap.add_argument("--legacy", action="store_true")
     ap.add_argument("--fast", action="store_true")
     ap.add_argument("--skip-pilot-cv", action="store_true")
+    ap.add_argument("--fetch", action="store_true", help="önce eksik yarışları indir (tek komutla ham veriden sonuca)")
+    ap.add_argument("--skip-extra", action="store_true", help="ek analizleri (research.extra) çalıştırma")
     ap.add_argument("--skip-mad-models", action="store_true",
                     help="MAD eşik duyarlılığında modelleri yeniden çalıştırma")
     a = ap.parse_args()
     t0 = time.time()
     n_boot = 500 if a.fast else cfg.N_BOOT
     cfg.OUT_DIR.mkdir(parents=True, exist_ok=True)
+    if a.fetch and not a.legacy:
+        from .fetch import fetch
+        print("0/8  Eksik yarışlar indiriliyor (FastF1)...")
+        fetch()
 
     print("1/8  Veri yükleniyor ve ön işleniyor...")
     races = load_all(a.legacy)
@@ -196,6 +202,10 @@ def main():
     for r in mad_models:
         if r["clf"] == "lr":
             print(f"MAD {r['threshold']}: Brier(M2) − Brier(M1) = {r['mean_diff']:+.4f}, p = {r['wilcoxon_p']:.3f}")
+    if not a.skip_extra:
+        from .extra import run_all
+        print("\nEk analizler (güven aralıkları, ablasyon, güç analizi)...")
+        run_all(fast=a.fast)
     print("Pano:  streamlit run research/app.py")
 
 

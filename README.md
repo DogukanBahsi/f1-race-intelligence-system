@@ -78,18 +78,20 @@ Kendall W: lojistik regresyon 0,64, Random Forest 0,92 (permütasyon p = 0,001).
 ```bash
 pip install -r requirements.txt
 python -m research.fetch                  # 2025 verisi (F1 TV Access hesabı gerekir, bkz. not)
-python -m research.run                    # tam analiz (~65 dk, MAD duyarlılığı dahil) | --fast ile hızlı deneme (~10 dk)
+python -m research.run                    # tam analiz (~65 dk, MAD duyarlılığı ve ek analizler dahil) | --fast ile hızlı deneme (~10 dk)
+                                          # --fetch: önce eksik yarışları indirir (ham veriden sonuca tek komut)
+python -m research.extra                  # yalnız ek analizler: metrik GA'ları, ablasyon, güç analizi, dışlama gerekçeleri
 python -m streamlit run research/app.py   # Pit Wall panosu
 python -m pytest research/tests           # 22 birim testi (~2 sn, veri gerektirmez)
 ```
 
-Sonuçlar `research/output/` altına yazılır: `results.json`, `predictions.csv`, `pairs.csv`, `drivers.csv`, `shap.csv`.
+Sonuçlar `research/output/` altına yazılır: `results.json`, `extra.json`, `predictions.csv`, `pairs.csv`, `drivers.csv`, `shap.csv`. Her dosyanın ve özelliğin tanımı: [`research/VERI_SOZLUGU.md`](research/VERI_SOZLUGU.md).
 
 > **Veri erişimi notu:** Formula 1, Ekim 2026'dan itibaren resmî zamanlama arşivini yalnızca F1 TV Access (veya üstü) abonelerine açmaktadır. `research.fetch` ilk çalıştırmada F1 hesabı e-posta/şifresini sorar; bilgiler yalnızca F1'e gönderilir. Ham veri lisans koşulları nedeniyle depoda paylaşılmaz (`data/research/` .gitignore'dadır); türetilmiş çift tablosu `research/output/pairs.csv` olarak paylaşılır.
 
 ### Pit Wall panosu
 
-Siyah-kırmızı Streamlit arayüzü: Genel Bakış · Hipotezler · Modeller · Degradasyon & Matematik · Açıklanabilirlik · Çift Gezgini · Veri. Sınıflandırıcı kenar çubuğundan seçilir.
+Siyah-kırmızı Streamlit arayüzü: Genel Bakış · Hipotezler · Modeller · Degradasyon & Matematik · Açıklanabilirlik · Çift Gezgini (çift başına SHAP) · Veri · Ek Analizler (metrik GA'ları, ablasyon, güç analizi, kat bazında karmaşıklık matrisleri, dışlama gerekçeleri). Sınıflandırıcı kenar çubuğundan seçilir.
 
 ### Modül yapısı
 
@@ -104,6 +106,8 @@ Siyah-kırmızı Streamlit arayüzü: Genel Bakış · Hipotezler · Modeller ·
 | `stats.py` | Metrikler, Wilcoxon + Holm, küme bootstrap, McNemar, VIF |
 | `explain.py` | SHAP, Kendall W, PCA/LDA deneyi, K-Means |
 | `run.py` | Tüm hattı çalıştırır |
+| `extra.py` | Metrik güven aralıkları, kat bazında karmaşıklık matrisleri, ablasyon, güç analizi, dışlama gerekçeleri |
+| `VERI_SOZLUGU.md` | Özelliklerin formül/birim/kaynak tablosu ve tüm çıktı dosyalarının sütunları |
 | `app.py` | Pit Wall panosu |
 | `tests/` | 22 birim testi: tur temizleme, çift antisimetrisi, simetrik tahmin, pit yolu grid, indirme kontrolü, QR/Cholesky, Ridge-SVD, gradyan (sayısal türevle), PCA, LDA, Holm, Wilcoxon karşılaştırması, Kendall W |
 
@@ -116,6 +120,13 @@ H1 sonucu aykırı tur eşiğine bağlı değildir. Her eşikte M1 ve M2 baştan
 | 2,5 | +0,0031 | 0,565 | −0,0077 | 0,345 | 0,077 |
 | 3,0 | +0,0046 | 0,603 | −0,0103 | 0,178 | 0,004 |
 | **3,5 (ana)** | **+0,0039** | **0,643** | **−0,0097** | **0,241** | **0,008** |
+
+### Ablasyon ve güç analizi
+
+- **Hangi bileşen bilgi taşıyor?** M2'den her bileşen tek tek çıkarılıp model yeniden eğitildiğinde (RF), en büyük kayıp trafik oranında (+0,012 Brier, Wilcoxon p = 0,013) ve grid farkındadır (+0,011, p = 0,016); Holm düzeltmesiyle ikisi de 0,15'in altında ama 0,05'in üstündedir. Sıralama temposu (F2) grid farkıyla aynı bilgiyi taşır (ρ = 0,91): çıkarılınca model değişmez.
+- **Güç:** RF'de gözlenen etkiyi (yarış medyanı −0,010) tek sezonda (24 yarış) yakalama olasılığı %22'dir; %80 güç için ≈ 135 yarış (5–6 sezon) gerekir. LR'de etkinin yönü yarıştan yarışa tutarsızdır.
+- **Güven aralıkları:** M2 + RF Brier 0,165 [0,136; 0,198], AUC 0,831 [0,758; 0,893], makro F1 0,784 [0,718; 0,844] (yarış kümeli bootstrap).
+- Önerinin her maddesinin karşılığı: [`research/ONERI_UYUMU.md`](research/ONERI_UYUMU.md).
 
 ### Sınırlılıklar
 

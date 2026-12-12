@@ -27,6 +27,9 @@ Geliştirme için mevcut 6 yarışlık `data/raw` ile: `python -m research.run -
 | `models.py` | İç içe yarış bazlı CV, simetrik veri artırma, pilot bazlı CV |
 | `stats.py` | Brier/log-loss/AUC…, Wilcoxon + Holm, küme bootstrap, McNemar, VIF |
 | `explain.py` | SHAP, Kendall W, PCA/LDA deneyi, K-Means |
-| `run.py` | Hepsini çalıştırır → `research/output/` |
+| `run.py` | Hepsini çalıştırır → `research/output/` (`--fetch` ile indirme dahil) |
+| `extra.py` | Ek analizler → `extra.json` |
+| `VERI_SOZLUGU.md` | Veri sözlüğü |
+| `ONERI_UYUMU.md` | Araştırma önerisinin her maddesinin kodda karşılığı |
 | `app.py` | Siyah-kırmızı Streamlit panosu |
 | `tests/` | 22 birim testi (sentetik veriyle, ağ gerektirmez) |

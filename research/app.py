@@ -129,7 +129,8 @@ def load():
     pairs = pd.read_csv(OUT / "pairs.csv")
     drivers = pd.read_csv(OUT / "drivers.csv")
     shp = pd.read_csv(OUT / "shap.csv") if (OUT / "shap.csv").exists() else pd.DataFrame()
-    return r, pred, pairs, drivers, shp
+    ex = json.loads((OUT / "extra.json").read_text(encoding="utf-8")) if (OUT / "extra.json").exists() else {}
+    return r, pred, pairs, drivers, shp, ex
 
 
 if not (OUT / "results.json").exists():
@@ -138,7 +139,7 @@ if not (OUT / "results.json").exists():
     st.code("python -m research.fetch\npython -m research.run", language="bash")
     st.stop()
 
-R, PRED, PAIRS, DRV, SHP = load()
+R, PRED, PAIRS, DRV, SHP, EXTRA = load()
 META = R["meta"]
 NAMES = META.get("race_names", {})
 rn = lambda rid: NAMES.get(rid, rid)  # noqa: E731
@@ -152,7 +153,7 @@ with st.sidebar:
                 f'<span class="tag">{META["n_races"]} yarış</span>', unsafe_allow_html=True)
     st.write("")
     page = st.radio("Bölüm", ["Genel Bakış", "Hipotezler", "Modeller", "Degradasyon & Matematik",
-                              "Açıklanabilirlik", "Çift Gezgini", "Veri"], label_visibility="collapsed")
+                              "Açıklanabilirlik", "Çift Gezgini", "Veri", "Ek Analizler"], label_visibility="collapsed")
     st.write("")
     clf = st.selectbox("Sınıflandırıcı", list(CLF), format_func=CLF.get, index=0)
     st.caption(f"Çalıştırma: {META['created']} · {META['runtime_s']} sn")
@@ -436,7 +437,10 @@ def page_pairs():
     st.dataframe(w[showc].style.apply(hl, axis=1).format({s: "{:.2f}" for s in SET_ORDER if s in w}),
                  use_container_width=True, hide_index=True)
     sec("ÇİFTİN ÖZELLİK FARKLARI (A − B)", "01")
-    pp = PAIRS[PAIRS["race"] == race]
+    pp = PAIRS[(PAIRS["race"] == race) & (~PAIRS["excluded"].astype(bool))]
+    nx = int(PAIRS[(PAIRS["race"] == race)]["excluded"].astype(bool).sum())
+    if nx:
+        st.caption(f"Bu yarışta {nx} çift, pilotlardan biri klasmana girmediği için analiz dışında.")
     team = st.selectbox("Takım", pp["team"].tolist())
     r = pp[pp["team"] == team].iloc[0]
     fs = [f for f in FEAT if f in r.index and f != "F6_missing"]
@@ -444,6 +448,108 @@ def page_pairs():
     fig = go.Figure(go.Bar(x=[FEAT[f] for f in fs], y=vals, marker_color=[RED if v > 0 else "#55555F" for v in vals]))
     fig.update_layout(title=dict(text=f"A = {r['A']}  ·  B = {r['B']}  ·  önde bitiren: {r['A'] if r['y'] == 1 else r['B']}", font=dict(size=13)))
     st.plotly_chart(layout(fig, 340, False), use_container_width=True, theme=None)
+    if not SHP.empty:
+        sec("BU ÇİFTİN TAHMİNİNİ NE BELİRLEDİ? · SHAP (M2)", "02")
+        c2 = clf if clf in ("lr", "rf") else "rf"
+        sr = SHP[(SHP["race"] == race) & (SHP["pair"] == r["pair"]) & (SHP["clf"] == c2)]
+        if sr.empty:
+            st.info("Bu çift için SHAP değeri yok.")
+        else:
+            v = sr.iloc[0][[f for f in FEAT if f in sr.columns]].astype(float).sort_values(key=np.abs)
+            fig = go.Figure(go.Bar(y=[FEAT.get(i, i) for i in v.index], x=v.values, orientation="h",
+                                   marker_color=[RED if x > 0 else "#8A8A96" for x in v.values]))
+            fig.update_layout(title=dict(text=f"{CLF[c2]} · kırmızı: A'nın önde bitirmesi yönünde, gri: B yönünde", font=dict(size=13)))
+            st.plotly_chart(layout(fig, 380, False), use_container_width=True, theme=None)
+            if clf not in ("lr", "rf"):
+                st.caption("SHAP yalnızca lojistik regresyon ve Random Forest için hesaplandı; Random Forest gösteriliyor.")
+
+
+def page_extra():
+    st.markdown('<div class="hero"><div class="eyebrow">EXTENDED ANALYSES</div><h1>Ek analizler</h1>'
+                '<p>Önerideki ek maddeler: tüm metrikler için yarış kümeli güven aralıkları, kat bazında karmaşıklık matrisleri, '
+                'bileşen ablasyonu, güç analizi ve dışlanan çiftlerin gerekçeleri.</p></div>', unsafe_allow_html=True)
+    if not EXTRA:
+        st.info("Bu sayfa için önce şu komutu çalıştır:")
+        st.code("python -m research.extra", language="bash")
+        return
+    sec(f"METRİKLER VE %95 GÜVEN ARALIKLARI · {CLF[clf]} (yarış kümeli bootstrap, {EXTRA['n_boot']} tekrar)", "01")
+    ci = pd.DataFrame(EXTRA["metric_ci"])
+    ci = ci[(ci["clf"] == clf) | (ci["set"] == "B0")].copy()
+    ci["order"] = ci["set"].map({s_: i for i, s_ in enumerate(SET_ORDER)})
+    ci = ci.sort_values("order")
+    fmt = lambda v, c: "—" if v is None or (isinstance(v, float) and np.isnan(v)) else f"{v:.3f} [{c[0]:.3f}; {c[1]:.3f}]"  # noqa: E731
+    tab = pd.DataFrame({"model": ci["set"], **{lab: [fmt(v, c) for v, c in zip(ci[m], ci[m + "_ci"])]
+                        for m, lab in (("brier", "Brier"), ("auc", "AUC"), ("bal_acc", "Dengeli doğ."),
+                                       ("macro_f1", "Makro F1"), ("logloss", "Log-kayıp"))}})
+    st.dataframe(tab, use_container_width=True, hide_index=True)
+    st.caption("Önerideki hedef (İP3): M2 için makro F1 ≥ 0,75 ve ROC AUC ≥ 0,80.")
+    a, b = st.columns(2)
+    with a:
+        sec("BİLEŞEN ABLASYONU · M2'den çıkarınca Brier değişimi", "02")
+        ab = pd.DataFrame(EXTRA.get("ablation", []))
+        if ab.empty:
+            st.info("Ablasyon çalıştırılmadı.")
+        else:
+            c2 = clf if clf in ab["clf"].unique() else ab["clf"].iloc[0]
+            d = ab[(ab["clf"] == c2) & (ab["variant"] != "M2")].copy()
+            d["f"] = d["variant"].str.split(" − ").str[1]
+            d = d.sort_values("diff_vs_m2")
+            hp = d["wilcoxon_p_holm"] if "wilcoxon_p_holm" in d else d["wilcoxon_p"]
+            labels = [FEAT.get(x, x) + (f"  ·  Holm p {h:.3f}".replace(".", ",") if h < 0.2 else "")
+                      for x, h in zip(d["f"], hp)]
+            fig = go.Figure(go.Bar(y=labels, x=d["diff_vs_m2"], orientation="h",
+                                   marker_color=[RED if v > 0 else "#55555F" for v in d["diff_vs_m2"]],
+                                   customdata=np.stack([d["wilcoxon_p"], hp], axis=1),
+                                   hovertemplate="%{y}: %{x:+.4f} · Wilcoxon p = %{customdata[0]:.3f} · Holm = %{customdata[1]:.3f}<extra></extra>"))
+            fig.add_vline(x=0, line_color=MUTED)
+            lo, hi = float(min(0, d["diff_vs_m2"].min())), float(max(0, d["diff_vs_m2"].max()))
+            fig.update_xaxes(range=[lo - 0.1 * (hi - lo), hi + 0.1 * (hi - lo)])
+            fig.update_layout(title=dict(text=f"{CLF.get(c2, c2)} · kırmızı: çıkarınca model kötüleşiyor (bileşen katkılı)", font=dict(size=13)))
+            st.plotly_chart(layout(fig, 400, False), use_container_width=True, theme=None)
+    with b:
+        sec("GÜÇ ANALİZİ · H1 için gereken yarış sayısı", "03")
+        pw = EXTRA.get("power", {})
+        fig = go.Figure()
+        for c2, col in (("lr", "#C9C9D1"), ("rf", RED)):
+            if c2 in pw:
+                cv = pd.DataFrame(pw[c2]["curve"])
+                fig.add_scatter(x=cv["n_races"], y=cv["power"], mode="lines+markers", name=CLF[c2], line=dict(color=col))
+        fig.add_hline(y=0.8, line_dash="dot", line_color=MUTED, annotation_text="%80 güç", annotation_font_color=MUTED)
+        fig.add_vline(x=24, line_dash="dot", line_color=MUTED, annotation_text="1 sezon", annotation_font_color=MUTED)
+        fig.update_xaxes(title="yarış sayısı"); fig.update_yaxes(title="güç", range=[0, 1])
+        st.plotly_chart(layout(fig, 400), use_container_width=True, theme=None)
+        for c2 in ("lr", "rf"):
+            if c2 in pw:
+                n80 = pw[c2]["races_for_80"]
+                st.caption(f"{CLF[c2]}: gözlenen yarış medyanı {pw[c2]['observed_median']:+.4f} · "
+                           + (f"%80 güç için ≈ {n80} yarış (≈ {pw[c2]['seasons_for_80']} sezon)".replace(".", ",") if n80 else "denenen aralıkta (240 yarışa kadar) %80 güce ulaşılamıyor"))
+    sec("KAT BAZINDA KARMAŞIKLIK MATRİSİ", "04")
+    fc = pd.DataFrame(EXTRA["fold_confusion"])
+    a, b = st.columns([1, 2])
+    race = a.selectbox("Test yarışı", sorted(fc["race"].unique()), format_func=rn)
+    s_ = a.selectbox("Model kümesi", [x for x in SET_ORDER if x != "B0"], index=3, key="fc_set")
+    row = fc[(fc["race"] == race) & (fc["set"] == s_) & (fc["clf"] == clf)]
+    if len(row):
+        r_ = row.iloc[0]
+        fig = px.imshow(np.array([[r_.tn, r_.fp], [r_.fn, r_.tp]]), x=["tahmin 0", "tahmin 1"], y=["gerçek 0", "gerçek 1"],
+                        text_auto=True, color_continuous_scale=[[0, "#111117"], [1, RED]])
+        b.plotly_chart(layout(fig, 300, False), use_container_width=True, theme=None)
+    ex = EXTRA.get("exclusion_reasons", {})
+    sec(f"DIŞLANAN ÇİFTLER · {ex.get('n_excluded', 0)} çift", "05")
+    if ex.get("available"):
+        a, b = st.columns([1, 2])
+        a.dataframe(pd.Series(ex["by_reason"], name="pilot").rename_axis("gerekçe"), use_container_width=True)
+        rows = pd.DataFrame(ex["rows"])
+        if not rows.empty:
+            rows["yarış"] = rows["race"].map(rn)
+            b.dataframe(rows[["yarış", "team", "driver", "status", "gerekce"]], use_container_width=True, hide_index=True, height=300)
+    else:
+        st.caption("Gerekçeler için ham sonuç dosyaları gerekir: bilgisayarında `python -m research.extra` çalıştır.")
+    hc = EXTRA.get("high_correlation", [])
+    if hc:
+        st.caption("Yüksek korelasyonlu özellik çiftleri (|ρ| > 0,8): " + ", ".join(
+            f"{FEAT.get(h['a'], h['a'])} – {FEAT.get(h['b'], h['b'])} (ρ = {h['rho']:.2f})" for h in hc)
+            + ". Ablasyonda biri çıkarıldığında modelin değişimi yukarıda.")
 
 
 def page_data():
@@ -494,4 +600,4 @@ def page_data():
 
 {"Genel Bakış": page_overview, "Hipotezler": page_hypotheses, "Modeller": page_models,
  "Degradasyon & Matematik": page_math, "Açıklanabilirlik": page_explain,
- "Çift Gezgini": page_pairs, "Veri": page_data}[page]()
+ "Çift Gezgini": page_pairs, "Veri": page_data, "Ek Analizler": page_extra}[page]()
