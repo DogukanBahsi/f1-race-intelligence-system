@@ -42,7 +42,7 @@ Bu modül, araştırma önerisindeki yöntemin uçtan uca uygulamasıdır ve dep
 
 ### Sonuçlar (2025 sezonu, 24 yarış)
 
-221 takım arkadaşı çifti, 190'ı analizde (31 çift klasmana girmeyen pilot nedeniyle dışlandı). Tam çalıştırma: 2.000 bootstrap, 500 ağaç.
+221 takım arkadaşı çifti, 190'ı analizde (31 çift klasmana girmeyen pilot nedeniyle dışlandı). Tam çalıştırma (12 Aralık 2026): 2.000 bootstrap, 500 ağaç.
 
 **Brier skoru (düşük daha iyi; şans = 0,250)**
 
@@ -78,8 +78,9 @@ Kendall W: lojistik regresyon 0,64, Random Forest 0,92 (permütasyon p = 0,001).
 ```bash
 pip install -r requirements.txt
 python -m research.fetch                  # 2025 verisi (F1 TV Access hesabı gerekir, bkz. not)
-python -m research.run                    # tam analiz (~40 dk) | --fast ile hızlı deneme (~10 dk)
+python -m research.run                    # tam analiz (~65 dk, MAD duyarlılığı dahil) | --fast ile hızlı deneme (~10 dk)
 python -m streamlit run research/app.py   # Pit Wall panosu
+python -m pytest research/tests           # 22 birim testi (~2 sn, veri gerektirmez)
 ```
 
 Sonuçlar `research/output/` altına yazılır: `results.json`, `predictions.csv`, `pairs.csv`, `drivers.csv`, `shap.csv`.
@@ -104,13 +105,25 @@ Siyah-kırmızı Streamlit arayüzü: Genel Bakış · Hipotezler · Modeller ·
 | `explain.py` | SHAP, Kendall W, PCA/LDA deneyi, K-Means |
 | `run.py` | Tüm hattı çalıştırır |
 | `app.py` | Pit Wall panosu |
+| `tests/` | 22 birim testi: tur temizleme, çift antisimetrisi, simetrik tahmin, pit yolu grid, indirme kontrolü, QR/Cholesky, Ridge-SVD, gradyan (sayısal türevle), PCA, LDA, Holm, Wilcoxon karşılaştırması, Kendall W |
 
-### Bilinen sınırlılıklar
+### Duyarlılık: MAD eşiği
 
-- **Örneklem:** 24 yarış ve yarış başına 7–10 çift; küçük etkiler için istatistiksel güç sınırlıdır.
-- **MAD duyarlılığı:** şu an yalnızca dışlanan tur sayıları raporlanmaktadır; modellerin 2,5 ve 3,0 eşiklerinde yeniden çalıştırılması planlanmaktadır.
-- **Pit yolu startı:** grid'i 0 olan pilotlar son sıraya atanırken bir sıra eksik konumlanmaktadır (az sayıda çifti etkiler; düzeltme planlanmıştır).
-- **SHAP:** arka plan verisi 100 örnekle sınırlandırılmıştır (standart yaklaşım).
+H1 sonucu aykırı tur eşiğine bağlı değildir. Her eşikte M1 ve M2 baştan eğitilmiştir:
+
+| MAD eşiği | Δ Brier (M2 − M1), LR | Wilcoxon p | Δ Brier, RF | Wilcoxon p | McNemar p, RF |
+|---|---|---|---|---|---|
+| 2,5 | +0,0031 | 0,565 | −0,0077 | 0,345 | 0,077 |
+| 3,0 | +0,0046 | 0,603 | −0,0103 | 0,178 | 0,004 |
+| **3,5 (ana)** | **+0,0039** | **0,643** | **−0,0097** | **0,241** | **0,008** |
+
+### Sınırlılıklar
+
+- **Örneklem:** 24 yarış ve yarış başına 4–10 çift; küçük etkiler için istatistiksel güç sınırlıdır.
+- **Tek sezon:** Sonuçlar 2025'e özgü araç ve lastik kurallarından etkilenebilir.
+- **Dışlanan çiftler:** Klasmana girmeyen pilotların 31 çifti analiz dışıdır.
+- **Ölçüm:** Trafik oranı ve pit kaybı zamanlama verisinden yaklaşık türetilmiştir; telemetri kullanılmamıştır.
+- **SHAP:** Arka plan verisi 100 örnekle sınırlandırılmıştır (standart yaklaşım); SHAP nedensellik göstermez.
 
 ---
 
@@ -874,4 +887,4 @@ Bu proje **BLM308 Veri Madenciliği** dersi dönem projesi kapsamında hazırlan
 
 ---
 
-*Son güncelleme: Kasım 2026 | FastF1 2025 Sezonu | Python 3.10+ | scikit-learn 1.3+*
+*Son güncelleme: Aralık 2026 | FastF1 2025 Sezonu | Python 3.10+ | scikit-learn 1.3+*

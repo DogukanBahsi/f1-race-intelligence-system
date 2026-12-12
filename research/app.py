@@ -208,15 +208,17 @@ def page_overview():
     fig = go.Figure(go.Bar(x=d["set"], y=d["brier"], marker_color=[RED if s == "M2" else ("#3A3A44" if s == "B0" else "#C9C9D1") for s in d["set"]],
                            text=[num(v, 3) for v in d["brier"]], textposition="outside"))
     fig.add_hline(y=0.25, line_dash="dot", line_color=MUTED, annotation_text="şans (0,25)", annotation_font_color=MUTED)
-    a.plotly_chart(layout(fig, 380, False), use_container_width=True, theme=None)
     pr = RB[(RB["clf"] == clf) & (RB["set"].isin(["M1", "M2"]))].pivot(index="race", columns="set", values="brier").dropna()
+    a.plotly_chart(layout(fig, max(380, 24 * len(pr) + 80), False), use_container_width=True, theme=None)
     if not pr.empty:
         pr["diff"] = pr["M2"] - pr["M1"]
         pr = pr.sort_values("diff")
         fig = go.Figure(go.Bar(y=[rn(i) for i in pr.index], x=pr["diff"], orientation="h",
                                marker_color=[RED if v < 0 else "#55555F" for v in pr["diff"]]))
         fig.update_layout(title=dict(text="Yarış bazında Brier(M2) − Brier(M1)  ·  kırmızı: M2 daha iyi", font=dict(size=13)))
-        b.plotly_chart(layout(fig, 380, False), use_container_width=True, theme=None)
+        layout(fig, max(380, 24 * len(pr) + 80), False)
+        fig.update_yaxes(dtick=1, tickfont=dict(size=11))
+        b.plotly_chart(fig, use_container_width=True, theme=None)
 
     sec("ÖZET", "02")
     m1, m2, m3 = mrow("M1", clf), mrow("M2", clf), mrow("M3", clf)

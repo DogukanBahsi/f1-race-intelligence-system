@@ -12,6 +12,7 @@ pip install -r requirements.txt
 python -m research.fetch          # 2025 sezonu: tur, sonuç, sıralama turu (FastF1, ilk sefer uzun sürer)
 python -m research.run            # tam analiz (≈ 30–60 dk)  |  --fast hızlı deneme
 python -m streamlit run research/app.py   # Pit Wall panosu
+python -m pytest research/tests           # birim testleri
 ```
 Geliştirme için mevcut 6 yarışlık `data/raw` ile: `python -m research.run --legacy --fast` (yaklaşık değerler; bulgu değildir).
 
@@ -28,3 +29,4 @@ Geliştirme için mevcut 6 yarışlık `data/raw` ile: `python -m research.run -
 | `explain.py` | SHAP, Kendall W, PCA/LDA deneyi, K-Means |
 | `run.py` | Hepsini çalıştırır → `research/output/` |
 | `app.py` | Siyah-kırmızı Streamlit panosu |
+| `tests/` | 22 birim testi (sentetik veriyle, ağ gerektirmez) |
