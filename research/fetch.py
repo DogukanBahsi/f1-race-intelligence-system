@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import re
 import sys
+import time
 import warnings
 
 import numpy as np
@@ -67,6 +68,12 @@ def _results(session) -> pd.DataFrame:
     return r
 
 
+def results_ok(r: pd.DataFrame) -> bool:
+    """Resmî sonuç tam mı? (İspanya GP'de ClassifiedPosition/GridPosition/Status boş gelmişti.)"""
+    need = ["Position", "ClassifiedPosition", "GridPosition", "Status"]
+    return len(r) >= 10 and all(c in r.columns and r[c].notna().any() for c in need)
+
+
 def _quali_best(fastf1, rnd: int) -> pd.DataFrame:
     q = fastf1.get_session(cfg.SEASON, rnd, "Q")
     q.load(laps=True, telemetry=False, weather=False, messages=False)
@@ -93,15 +100,29 @@ def fetch(rounds: list[int] | None = None) -> None:
     for _, ev in todo.iterrows():
         rnd, name = int(ev["RoundNumber"]), str(ev["EventName"])
         stem = cfg.RAW_DIR / f"{rnd:02d}_{slugify(name)}"
-        if all((stem.parent / f"{stem.name}_{k}.csv").exists() for k in ("laps", "results", "quali")):
-            print(f"[{rnd:02d}] {name}: zaten indirilmiş, atlandı.")
-            continue
+        files = {k: stem.parent / f"{stem.name}_{k}.csv" for k in ("laps", "results", "quali")}
+        if all(f.exists() for f in files.values()):
+            if results_ok(pd.read_csv(files["results"])):
+                print(f"[{rnd:02d}] {name}: zaten indirilmiş, atlandı.")
+                continue
+            print(f"[{rnd:02d}] {name}: sonuç dosyası eksik, yeniden indiriliyor.")
         print(f"[{rnd:02d}] {name}: indiriliyor...", flush=True)
         try:
-            s = fastf1.get_session(cfg.SEASON, rnd, "R")
-            s.load(laps=True, telemetry=False, weather=True, messages=False)
+            res = None
+            for attempt in range(1, 4):
+                s = fastf1.get_session(cfg.SEASON, rnd, "R")
+                s.load(laps=True, telemetry=False, weather=True, messages=False)
+                res = _results(s)
+                if results_ok(res):
+                    break
+                print(f"[{rnd:02d}] {name}: resmî sonuç eksik geldi (deneme {attempt}/3), tekrar deneniyor...")
+                time.sleep(10 * attempt)
+            if not results_ok(res):
+                print(f"[{rnd:02d}] {name}: UYARI resmî sonuç alınamadı; dosyalar yazılmadı, "
+                      f"sonra tekrar çalıştır: python -m research.fetch --rounds {rnd}", file=sys.stderr)
+                continue
             _race_laps(s).to_csv(f"{stem}_laps.csv", index=False)
-            _results(s).to_csv(f"{stem}_results.csv", index=False)
+            res.to_csv(f"{stem}_results.csv", index=False)
             _quali_best(fastf1, rnd).to_csv(f"{stem}_quali.csv", index=False)
             print(f"[{rnd:02d}] {name}: tamam.")
         except Exception as e:  # bir yarış hata verirse diğerlerine devam et

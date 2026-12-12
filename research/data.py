@@ -31,11 +31,22 @@ def list_races() -> list[str]:
     return sorted({p.name[: -len("_laps.csv")] for p in cfg.RAW_DIR.glob("*_laps.csv")})
 
 
+def _event_names() -> dict[int, str]:
+    """schedule.csv'den tur numarası → resmî yarış adı (ör. 'São Paulo Grand Prix')."""
+    f = cfg.RAW_DIR / "schedule.csv"
+    if not f.exists():
+        return {}
+    sc = pd.read_csv(f)
+    return {int(r): str(n) for r, n in zip(sc["RoundNumber"], sc["EventName"])}
+
+
 def load_race(rid: str) -> Race:
     laps = pd.read_csv(cfg.RAW_DIR / f"{rid}_laps.csv", low_memory=False)
     res = pd.read_csv(cfg.RAW_DIR / f"{rid}_results.csv")
     q = pd.read_csv(cfg.RAW_DIR / f"{rid}_quali.csv")
-    name = re.sub(r"^\d+_", "", rid).replace("_", " ").title()
+    m = re.match(r"^(\d+)_", rid)
+    name = _event_names().get(int(m.group(1))) if m else None
+    name = name or re.sub(r"^\d+_", "", rid).replace("_", " ").title()
     return Race(rid, name, laps, res, q)
 
 
@@ -163,7 +174,7 @@ def driver_table(race: Race, clean: pd.DataFrame) -> pd.DataFrame:
         f7 = int(all_d["Stint"].max() - 1) if all_d["Stint"].notna().any() else np.nan
         grid = res["GridPosition"].get(drv, np.nan)
         if grid == 0:
-            grid = n_start  # pit yolundan start: alınan pozisyon (son sıra)
+            grid = n_start + 1  # pit yolundan start: grid'den başlayan son pilotun arkası
         lap1 = all_d.loc[all_d["LapNumber"] == 1, "Position"]
         f8 = float(grid - lap1.iloc[0]) if len(lap1) and pd.notna(grid) else np.nan
         gp = gaps.reindex([(drv, int(l)) for l in g["LapNumber"]]).to_numpy(float)

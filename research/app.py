@@ -457,8 +457,10 @@ def page_data():
     for rl, col in zip(rules, pal):
         if rl in ex:
             fig.add_bar(x=ex["yarış"], y=ex[rl], name=rl.replace("_", " "), marker_color=col)
-    fig.update_layout(barmode="stack", title=dict(text="Kurala göre dışlanan tur sayısı", font=dict(size=13)))
-    a.plotly_chart(layout(fig, 360), use_container_width=True, theme=None)
+    fig.update_layout(barmode="stack", title=dict(text="Kurala göre dışlanan tur sayısı", font=dict(size=13), y=0.98))
+    layout(fig, 400)
+    fig.update_layout(margin=dict(t=110), legend=dict(y=1.02, yanchor="bottom"))
+    a.plotly_chart(fig, use_container_width=True, theme=None)
     cb = pd.DataFrame(R["class_balance"])
     cb["yarış"] = cb["race"].map(rn)
     fig = go.Figure(go.Bar(x=cb["yarış"], y=cb["share_y1"], marker_color=RED, text=cb["n_pairs"], textposition="outside"))
@@ -469,7 +471,16 @@ def page_data():
     ms = pd.DataFrame(R["mad_sensitivity"])
     ms["yarış"] = ms["race"].map(rn)
     st.dataframe(ms.pivot(index="yarış", columns="threshold", values="mad_excluded"), use_container_width=True)
-    sec("SPEARMAN KORELASYONU (çift farkları) · VIF", "02")
+    mm = pd.DataFrame(R.get("mad_models", []))
+    if not mm.empty:
+        sec("H1'İN MAD EŞİĞİNE DUYARLILIĞI (M2 − M1)", "02")
+        mm["sınıflandırıcı"] = mm["clf"].map(CLF)
+        mm["%95 GA"] = mm["ci_race"].apply(lambda v: f"[{v[0]:+.4f}; {v[1]:+.4f}]")
+        mm["eşik"] = mm["threshold"].map(lambda t: f"{t}" + (" (ana)" if t == 3.5 else ""))
+        st.dataframe(mm[["eşik", "sınıflandırıcı", "brier_M1", "brier_M2", "mean_diff", "wilcoxon_p", "%95 GA", "mcnemar_p"]].round(4),
+                     use_container_width=True, hide_index=True)
+        st.caption("Ana eşik 3,5'in sonuçları ana çalıştırmadan; 2,5 ve 3,0 için M1 ve M2 yeniden eğitildi.")
+    sec("SPEARMAN KORELASYONU (çift farkları) · VIF", "03")
     rho = pd.DataFrame(R["correlations"]["rho"])
     a, b = st.columns([1.5, 1])
     fig = px.imshow(rho.rename(index=FEAT, columns=FEAT), text_auto=".2f", zmin=-1, zmax=1,

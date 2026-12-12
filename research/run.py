@@ -57,17 +57,42 @@ def load_all(legacy: bool):
     return [D.load_race(r) for r in rids]
 
 
+def mad_model_sensitivity(races, pred_main, fast, sets=("M1", "M2"), clfs=("lr", "rf")):
+    """Önerideki duyarlılık analizi: H1 karşılaştırması MAD eşiği 2,5 ve 3,0 ile tekrarlanır.
+    Ana eşik (3,5) için ana çalıştırmanın tahminleri kullanılır."""
+    rows = []
+    for thr in sorted(cfg.MAD_SENSITIVITY):
+        if thr == cfg.MAD_THRESHOLD:
+            pr, n_valid = pred_main, None
+        else:
+            ds_t = D.build_dataset(races, thr)
+            n_valid = int((~ds_t.pairs["excluded"]).sum())
+            pr, _, _ = M.race_cv(ds_t, sets=list(sets), classifiers=list(clfs), fast=fast,
+                                 log=lambda *_a, **_k: None)
+            print(f"     eşik {thr}: tamam")
+        for c in clfs:
+            r = S.compare(pr, "M2", "M1", c, n_boot=500)
+            b = {s_: float(((g["p_sym"] - g["y"]) ** 2).mean())
+                 for s_, g in pr[(pr["clf"] == c) & (pr["set"].isin(sets))].groupby("set")}
+            rows.append(dict(threshold=thr, clf=c, brier_M1=b.get("M1"), brier_M2=b.get("M2"),
+                             mean_diff=r["mean_diff"], wilcoxon_p=r["wilcoxon_p"], ci_race=r["ci_race"],
+                             mcnemar_p=r["mcnemar_p"], n_pairs=r["n_pairs"], main=thr == cfg.MAD_THRESHOLD))
+    return rows
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--legacy", action="store_true")
     ap.add_argument("--fast", action="store_true")
     ap.add_argument("--skip-pilot-cv", action="store_true")
+    ap.add_argument("--skip-mad-models", action="store_true",
+                    help="MAD eşik duyarlılığında modelleri yeniden çalıştırma")
     a = ap.parse_args()
     t0 = time.time()
     n_boot = 500 if a.fast else cfg.N_BOOT
     cfg.OUT_DIR.mkdir(parents=True, exist_ok=True)
 
-    print("1/7  Veri yükleniyor ve ön işleniyor...")
+    print("1/8  Veri yükleniyor ve ön işleniyor...")
     races = load_all(a.legacy)
     ds = D.build_dataset(races)
     sens = []
@@ -78,7 +103,7 @@ def main():
     valid = ds.pairs[~ds.pairs["excluded"]]
     print(f"     {len(races)} yarış, {len(ds.pairs)} çift ({len(valid)} analizde)")
 
-    print("2/7  Degradasyon, φ ve H2...")
+    print("2/8  Degradasyon, φ ve H2...")
     diag = G.diagnostics(ds.clean)
     phi = G.estimate_phi(ds.clean)
     boot = G.phi_bootstrap(ds.clean, n_boot=200 if a.fast else 500)
@@ -86,7 +111,7 @@ def main():
     sensb = G.beta_sensitivity(ds.clean, boot["lo"], boot["hi"], 5)
     naive = G.naive_compound_slopes(ds.clean)
 
-    print("3/7  Matematiksel kontroller (Ridge-SVD, gradyan inişi, PCA, LDA)...")
+    print("3/8  Matematiksel kontroller (Ridge-SVD, gradyan inişi, PCA, LDA)...")
     cols = cfg.MODEL_SETS["M2"]
     Xv = valid[cols].astype(float)
     Xv = Xv.fillna(Xv.median()).fillna(0).to_numpy()
@@ -108,17 +133,17 @@ def main():
         features_used=[c for c, k in zip(cols, keep) if k],
     )
 
-    print("4/7  Yarış bazlı iç içe çapraz doğrulama (bu adım uzun sürebilir)...")
+    print("4/8  Yarış bazlı iç içe çapraz doğrulama (bu adım uzun sürebilir)...")
     shap_col = E.ShapCollector()
     pred, params, phis = M.race_cv(ds, fast=a.fast, explain_hook=shap_col)
 
-    print("5/7  Metrikler ve istatistiksel testler...")
+    print("5/8  Metrikler ve istatistiksel testler...")
     mt = S.metric_table(pred)
     rb_ = S.race_brier(pred)
     comps = S.all_comparisons(pred, M.CLASSIFIERS, n_boot=n_boot)
     rho, vif = S.correlations(ds.pairs, cols + ["F11"])
 
-    print("6/7  SHAP, Kendall W, PCA/LDA deneyi, K-Means...")
+    print("6/8  SHAP, Kendall W, PCA/LDA deneyi, K-Means...")
     shp = shap_col.frame()
     shap_sum = E.shap_summary(shp, cols, n_perm=200 if a.fast else cfg.N_PERM) if not shp.empty else {}
     pcalda = E.pca_lda_experiment(ds)
@@ -126,10 +151,15 @@ def main():
 
     pil = pd.DataFrame()
     if not a.skip_pilot_cv:
-        print("7/7  Pilot bazlı ek doğrulama...")
+        print("7/8  Pilot bazlı ek doğrulama...")
         pil = M.pilot_cv(ds, fast=a.fast)
     pil_metrics = ([dict(set=s, clf=c, **S.metrics(g["y"], g["p_sym"])) for (s, c), g in pil.groupby(["set", "clf"])]
                    if not pil.empty else [])
+
+    mad_models = []
+    if not a.skip_mad_models:
+        print("8/8  MAD eşik duyarlılığı: M1 ve M2 diğer eşiklerde yeniden...")
+        mad_models = mad_model_sensitivity(races, pred, a.fast)
 
     out = dict(
         meta=dict(mode="legacy" if a.legacy else "fastf1", fast=a.fast, season=cfg.SEASON,
@@ -146,7 +176,7 @@ def main():
         comparisons=comps.to_dict(orient="records"), confusion=S.confusion(pred),
         best_params=params.to_dict(orient="records"),
         correlations=dict(rho=rho.round(4).to_dict(), vif=vif),
-        shap=shap_sum, pca_lda=pcalda, kmeans=km, pilot_cv=pil_metrics,
+        shap=shap_sum, pca_lda=pcalda, kmeans=km, pilot_cv=pil_metrics, mad_models=mad_models,
     )
     (cfg.OUT_DIR / "results.json").write_text(json.dumps(_clean_nan(json.loads(json.dumps(out, default=_json))),
                                                           ensure_ascii=False, indent=1), encoding="utf-8")
@@ -163,6 +193,9 @@ def main():
         print(f"H1 (LR): Brier(M2) − Brier(M1) = {r.mean_diff:+.4f}, Wilcoxon p = {r.wilcoxon_p:.3f}, "
               f"%95 GA [{r.ci_race[0]:+.4f}, {r.ci_race[1]:+.4f}]")
     print(f"H2: Wald p = {h2['wald_p']:.4g}    φ = {phi['phi']:.4f} s/tur")
+    for r in mad_models:
+        if r["clf"] == "lr":
+            print(f"MAD {r['threshold']}: Brier(M2) − Brier(M1) = {r['mean_diff']:+.4f}, p = {r['wilcoxon_p']:.3f}")
     print("Pano:  streamlit run research/app.py")
 
 
