@@ -4,6 +4,7 @@ PIT WALL // RESEARCH — TÜBİTAK 2209-A araştırma panosu (İP5).
 """
 from __future__ import annotations
 
+import html
 import json
 from pathlib import Path
 
@@ -84,6 +85,13 @@ div[data-testid="stDataFrame"] {{ border: 1px solid {LINE}; border-radius: 12px;
 div[role="radiogroup"] label {{ padding: 6px 8px; border-radius: 8px; }}
 div[role="radiogroup"] label:hover {{ background: rgba(255,30,30,.08); }}
 .stSelectbox [data-baseweb="select"] > div {{ background: #111117; border-color: {LINE}; }}
+.gtab {{ width: 100%; border-collapse: collapse; border: 1px solid {LINE}; border-radius: 12px; overflow: hidden; font-size: .88rem; }}
+.gtab th {{ font-family: 'JetBrains Mono', monospace; font-size: .72rem; letter-spacing: .12em; color: {RED}; text-align: left;
+  padding: 10px 14px; background: rgba(255,30,30,.06); border-bottom: 1px solid {LINE}; }}
+.gtab td {{ padding: 10px 14px; border-bottom: 1px solid {LINE}; vertical-align: top; color: {INK}; line-height: 1.45; }}
+.gtab td:first-child {{ font-weight: 600; white-space: nowrap; }}
+.gtab td:nth-child(2) {{ color: #C9C9D1; }}
+.gtab tr:last-child td {{ border-bottom: none; }}
 </style>
 """, unsafe_allow_html=True)
 
@@ -598,6 +606,123 @@ def page_data():
     b.dataframe(vif, use_container_width=True, height=460)
 
 
-{"Genel Bakış": page_overview, "Hipotezler": page_hypotheses, "Modeller": page_models,
- "Degradasyon & Matematik": page_math, "Açıklanabilirlik": page_explain,
- "Çift Gezgini": page_pairs, "Veri": page_data, "Ek Analizler": page_extra}[page]()
+# ─────────────────── sayfa sonu açıklama tabloları ───────────────────
+# (bölüm, ne gösteriyor, nasıl okunur)
+GUIDE = {
+    "Genel Bakış": [
+        ("Üst kartlar", "Yarış ve çift sayısı, sınıf oranı, φ, H1 ve H2'nin ana sonucu",
+         "H1 kartında negatif ΔBrier M2 lehinedir. p < 0,05 ise sonuç istatistiksel olarak anlamlıdır."),
+        ("01 · Model hiyerarşisi (sol grafik)", "Seçili sınıflandırıcı için her model kümesinin Brier skoru",
+         "Düşük daha iyi. Noktalı çizgi şans düzeyi (0,25); kırmızı çubuk ana model M2."),
+        ("01 · Yarış bazında fark (sağ grafik)", "Her yarışta Brier(M2) − Brier(M1)",
+         "Kırmızı (negatif) çubuk: o yarışta M2 daha iyi tahmin etti. Gri: M1 daha iyiydi."),
+        ("02 · Özet kartları", "M1, M2 ve M3'ün dört başarı ölçütü",
+         "Brier düşük, AUC, dengeli doğruluk ve makro F1 yüksek olduğunda daha iyi."),
+    ],
+    "Hipotezler": [
+        ("H1 kartı", "Ana testin sonucu: ΔBrier, Wilcoxon p, Holm, etki büyüklüğü, güven aralıkları, McNemar",
+         "Negatif Δ M2 lehinedir. Güven aralığı sıfırı içeriyorsa fark kesin değildir. McNemar b: M2'nin doğru M1'in yanlış bildiği çiftler, c: tersi."),
+        ("01 · Karşılaştırmalar tablosu", "Tüm model karşılaştırmaları (M2–M1, M2–B1, M1–B1, M2⁻–M1, M3–M2)",
+         "mean_diff ortalama fark, median_race_diff yarış medyanı, wilcoxon_p_holm çoklu test düzeltmeli p, "
+         "rank_biserial etki büyüklüğü (−1 ile 1 arası), ci_race / ci_pair güven aralığı, mcnemar_p ikincil test."),
+        ("H2 kartı ve grafik", "Lastik türlerinin φ ile düzeltilmiş aşınma hızı ve Wald testi",
+         "Çubuk, lastik yaşının her turu için kaybedilen saniye. p < 0,05 ise lastik türleri farklı hızda aşınıyor."),
+        ("H3 kartları", "SHAP önem sıralamalarının yarışlar arasındaki uyumu (Kendall W)",
+         "W 0 ile 1 arasındadır. 1'e yakınsa model her yarışta aynı özelliklere bakıyor."),
+    ],
+    "Modeller": [
+        ("Üst tablo", "Tüm model kümesi × sınıflandırıcı sonuçları, Brier'e göre sıralı",
+         "brier ve logloss düşük; auc, bal_acc (dengeli doğruluk) ve macro_f1 yüksek iyi. recall_0 / recall_1: B'nin ve A'nın "
+         "önde bitirdiği çiftleri doğru bulma oranı. Ort. simetri hatası: A ile B yer değiştirince tahminin düzeltme öncesi tutarsızlığı."),
+        ("01 · Brier ısı haritası", "Aynı Brier değerleri; satır sınıflandırıcı, sütun model kümesi",
+         "Daha kırmızı hücre daha düşük, yani daha iyi Brier."),
+        ("02 · Karmaşıklık matrisi", "Seçilen kümenin tüm test çiftlerindeki doğru ve yanlış tahmin sayıları",
+         "Sol üst ve sağ alt hücreler doğru tahminler; diğer iki hücre hatalar."),
+        ("03 · PCA / LDA ek deneyi", "M2'yi 3 PCA bileşenine ya da 1 LDA eksenine indirince Brier",
+         "Tam M2'ye yakınsa indirgenmiş boyut bilginin çoğunu taşıyor. Ana karşılaştırmaya girmez."),
+        ("04 · Pilot bazlı doğrulama", "Model hiç görmediği pilotlarda test edildiğinde sonuçlar",
+         "M2'nin M1'den iyi olması, sonuçların belirli pilotları ezberlemekten gelmediğini gösterir."),
+        ("05 · Seçilen hiperparametreler", "Her dış katta (test yarışında) iç döngünün seçtiği ayarlar",
+         "C: lojistik regresyonun ceza katsayısının tersi (büyük C = zayıf ceza). max_depth: ağaç derinliği. "
+         "min_samples_leaf: yapraktaki en az örnek. n_neighbors: komşu sayısı k. weights: komşuların ağırlıklandırması."),
+    ],
+    "Degradasyon & Matematik": [
+        ("Üst kartlar", "φ değeri ve yöntemi, güven aralığı, kendi kodumuzun kütüphaneyle farkı",
+         "Fark değerleri 10⁻⁹ gibi çok küçükse kendi yazdığımız kod doğru çalışıyor."),
+        ("01 · φ bootstrap dağılımı", "Yarışlar yeniden örneklenerek 500 kez hesaplanan φ değerleri",
+         "Dağılım darsa φ tahmini kararlı. Kesikli çizgi ana tahmin."),
+        ("02 · Düzeltmesiz eğimler", "φ düzeltmesi yapılmadan her yarış ve lastik türü için aşınma eğimi",
+         "Sıfırın altındaki noktalar “lastik eskidikçe hızlanıyor” gibi yanıltıcı sonuçlar; düzeltmenin neden gerektiğini gösterir."),
+        ("03 · Koşul sayısı (grafik ve tablo)", "Her yarışta κ(XᵀX) ile κ(X)² ve Cholesky–QR karşılaştırması",
+         "Kırmızı çubuk ile beyaz elmas çakışıyorsa κ(XᵀX) = κ(X)² sağlanıyor. Tabloda: corr_within_min stint içi korelasyon, "
+         "corr_pooled havuzlanmış korelasyon, vif çoklu doğrusallık, coef_diff iki çözüm arasındaki fark, kappa_X_scaled ölçeklenmiş koşul sayısı."),
+        ("04 · β̂₁ duyarlılığı", "φ güven aralığı boyunca değiştirildiğinde lastik türlerinin aşınma eğimleri",
+         "Çizgiler birbirini kesmiyorsa lastik sıralaması φ'nin kesin değerine bağlı değil."),
+        ("05 · Ridge büzülmesi", "Her tekil değer yönünün Ridge'de ne kadar korunduğu: s²/(s²+λ)",
+         "1'e yakın: yön korunuyor. 0'a yakın: o yön bastırılıyor."),
+        ("06 · Gradyan inişi · kayıp", "Sıfırdan yazılan gradyan inişinde kaybın adım adım azalması",
+         "Eğri düzleşiyorsa algoritma en düşük noktaya ulaşmış."),
+        ("07 · Katsayılar · GD vs scikit-learn", "Kendi kodumuzun ve kütüphanenin bulduğu katsayılar",
+         "Kırmızı çubuk ile beyaz nokta çakışıyorsa iki çözüm aynı."),
+        ("08 · PCA · özdeğer vs SVD", "İki farklı yoldan hesaplanan bileşen varyansları",
+         "İki yol çakışıyorsa PCA doğru hesaplanmış. İlk bileşenler verinin en çok değişen yönleri."),
+    ],
+    "Açıklanabilirlik": [
+        ("Ortalama |SHAP| (sol grafik)", "Her özelliğin M2 tahminlerine ortalama katkısı",
+         "Uzun çubuk daha etkili özellik. Başlıktaki Kendall W, sıralamanın yarışlar arası tutarlılığı."),
+        ("Yarış bazında önem sırası (sağ ısı haritası)", "Her yarışta özelliklerin önem sırası",
+         "1 en önemli. Bir sütun her satırda benzer renkteyse o özellik her yarışta benzer sırada."),
+        ("02 · K-Means silhouette (sol)", "Farklı küme sayılarında pilot profillerinin ne kadar iyi ayrıldığı",
+         "En yüksek nokta seçilen küme sayısı."),
+        ("02 · Küme merkezleri (sağ)", "Her kümenin ortalama (ölçeklenmiş) özellik değerleri",
+         "Kırmızı hücreler o kümede yüksek değerler. Keşifseldir, modele girmez."),
+    ],
+    "Çift Gezgini": [
+        ("Üst tablo", "Seçilen yarıştaki çiftler ve her modelin “A önde biter” olasılığı",
+         "0,5'ten büyükse model A'yı önde tahmin ediyor. Kırmızı satır, M2'nin yanıldığı çift."),
+        ("01 · Özellik farkları", "Seçilen çiftin özelliklerdeki A − B farkı",
+         "Kırmızı: A'nın değeri daha yüksek; gri: B'nin. Yüksek her zaman iyi değildir (örneğin pit kaybında düşük iyidir)."),
+        ("02 · SHAP", "Bu çiftin tahmininde her özelliğin payı",
+         "Kırmızı çubuk tahmini A'nın önde bitirmesi yönüne, gri B yönüne itiyor. Uzunluk etkinin büyüklüğü."),
+    ],
+    "Veri": [
+        ("Dışlanan turlar (sol grafik)", "Her yarışta hangi kural yüzünden kaç tur çıkarıldığı",
+         "İlk tur, pit giriş-çıkış, güvenlik aracı/kırmızı bayrak, silinen tur, güvenilmez zamanlama, süresi olmayan tur, MAD aykırı."),
+        ("Sınıf oranı (sağ grafik)", "Her yarışta A'nın önde bitirdiği çiftlerin oranı; etiket çift sayısı",
+         "A ve B rastgele atandığı için oran 0,5 civarında olmalı; noktalı çizgi 0,5."),
+        ("01 · MAD eşik duyarlılığı", "2,5 / 3,0 / 3,5 eşiklerinde her yarışta aykırı sayılan tur sayısı",
+         "Eşik düştükçe daha çok tur aykırı sayılır."),
+        ("02 · H1'in MAD eşiğine duyarlılığı", "Her eşikte M1 ve M2 baştan eğitildiğinde H1 sonucu",
+         "Sonuç eşikler arasında aynıysa bulgu eşik seçimine bağlı değil."),
+        ("03 · Spearman korelasyonu", "Özellik farkları arasındaki sıra korelasyonu",
+         "+1 ya da −1'e yakın iki özellik aynı bilgiyi taşıyor (örneğin start farkı ile sıralama temposu)."),
+        ("03 · VIF", "Her özelliğin diğerleriyle çoklu doğrusallığı",
+         "10'un altı sorun yok."),
+    ],
+    "Ek Analizler": [
+        ("01 · Metrikler ve güven aralıkları", "Her model kümesinin metrikleri ve yarış kümeli %95 güven aralığı",
+         "Köşeli parantez, gerçek değerin %95 olasılıkla bulunduğu aralık; dar aralık daha kesin. Hedef: M2 için makro F1 ≥ 0,75, AUC ≥ 0,80."),
+        ("02 · Bileşen ablasyonu", "M2'den her özellik tek tek çıkarılınca Brier'in değişimi",
+         "Kırmızı (pozitif): çıkarınca model kötüleşiyor, yani özellik işe yarıyor. Gri: değişmiyor ya da iyileşiyor. Holm p < 0,05 anlamlı."),
+        ("03 · Güç analizi", "Yarış sayısına göre H1 testinin etkiyi yakalama olasılığı",
+         "Yatay noktalı çizgi %80 hedef, dikey çizgi bir sezon (24 yarış)."),
+        ("04 · Kat bazında karmaşıklık matrisi", "Seçilen tek bir test yarışındaki doğru ve yanlış tahminler",
+         "Sol üst ve sağ alt doğru tahminler. Modeller sayfasındaki matrisin yarış yarış hali."),
+        ("05 · Dışlanan çiftler", "Analiz dışı bırakılan çiftler ve gerekçeleri",
+         "Pilotlardan biri yarışı tamamlamadı, diskalifiye oldu ya da start almadı."),
+    ],
+}
+
+
+def page_guide(rows):
+    sec("BU SAYFADAKİ TABLO VE GRAFİKLER NE ANLATIYOR?", "?")
+    body = "".join(f"<tr><td>{html.escape(a)}</td><td>{html.escape(b)}</td><td>{html.escape(c)}</td></tr>" for a, b, c in rows)
+    st.markdown(f'<table class="gtab"><thead><tr><th>BÖLÜM</th><th>NE GÖSTERİYOR</th><th>NASIL OKUNUR</th></tr></thead>'
+                f"<tbody>{body}</tbody></table>", unsafe_allow_html=True)
+
+
+PAGES = {"Genel Bakış": page_overview, "Hipotezler": page_hypotheses, "Modeller": page_models,
+         "Degradasyon & Matematik": page_math, "Açıklanabilirlik": page_explain,
+         "Çift Gezgini": page_pairs, "Veri": page_data, "Ek Analizler": page_extra}
+PAGES[page]()
+page_guide(GUIDE[page])
